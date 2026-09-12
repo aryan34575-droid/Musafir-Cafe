@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUSAFIR CAFÉ Lucknow | Chai • Coffee • Comfort • Conversations</title>
+<meta name="description" content="MUSAFIR CAFÉ in Gomti Nagar, Lucknow — a cozy Indian café for chai, coffee, comfort food, conversations, work and community.">
+<meta name="keywords" content="café in Gomti Nagar, café in Lucknow, cozy café Lucknow, coffee shop Gomti Nagar, chai café Lucknow, study café Lucknow, work café Lucknow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={
+  theme:{
+    extend:{
+      fontFamily:{
+        serif:['Playfair Display','serif'],
+        sans:['Inter','sans-serif'],
+        hand:['Caveat','cursive']
+      },
+      colors:{
+        forest:'#1E2F1E',
+        olive:'#2D3A28',
+        cream:'#FDF8F0',
+        beige:'#F5E6CC',
+        wood:'#8B5A3C',
+        terracotta:'#C67B5C',
+        gold:'#C9A86A',
+        sage:'#E8EDE3'
+      }
+    }
+  }
+}
+</script>
+<style>
+*{scroll-behavior:smooth}
+body{background:#FDF8F0;color:#2D2A26;font-family:Inter,sans-serif;overflow-x:hidden}
+::selection{background:#C67B5C;color:white}
+.reveal{opacity:0;transform:translateY(18px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+.no-scrollbar::-webkit-scrollbar{display:none}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+.focus-ring:focus-visible{outline:2px solid #C67B5C;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="antialiased">
+
+<!-- Top Bar -->
+<div class="bg-[#1E2F1E] text-[#FDF8F0] text-[11px] tracking-[0.18em] uppercase py-2 text-center font-medium">
+  <span class="hidden sm:inline">Gomti Nagar, Lucknow — Open Daily • </span> Chai • Coffee • Comfort • Conversations <span class="ml-2 hidden md:inline opacity-70">— No rush. You're a Musafir.</span>
+</div>
+
+<!-- Header -->
+<header id="header" class="sticky top-0 z-40 bg-[#FDF8F0]/90 backdrop-blur-xl border-b border-[#E8D9C5] transition-all">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[68px] lg:h-[76px]">
+      <a href="#home" class="flex items-center gap-3 focus-ring rounded-lg">
+        <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-full bg-[#1E2F1E] flex items-center justify-center text-[#C9A86A] font-serif font-bold text-[18px]">म</div>
+        <div class="leading-none">
+          <div class="font-serif font-extrabold tracking-[0.12em] text-[#1E2F1E] text-[17px] lg:text-[19px]">MUSAFIR CAFÉ</div>
+          <div class="text-[10px] tracking-[0.22em] uppercase text-[#8B5A3C] font-semibold -mt-[2px]">Gomti Nagar • Lucknow</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium tracking-wide">
+        <a href="#home" class="hover:text-[#C67B5C] transition">Home</a>
+        <a href="#story" class="hover:text-[#C67B5C] transition">Story</a>
+        <a href="#menu" class="hover:text-[#C67B5C] transition">Menu</a>
+        <a href="#experience" class="hover:text-[#C67B5C] transition">Experience</a>
+        <a href="#work" class="hover:text-[#C67B5C] transition">Work & Study</a>
+        <a href="#events" class="hover:text-[#C67B5C] transition">Events</a>
+        <a href="#location" class="hover:text-[#C67B5C] transition">Location</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="cartBtn" class="relative flex items-center gap-2 bg-[#1E2F1E] text-white px-4 lg:px-5 py-[9px] rounded-full text-[13px] font-semibold hover:bg-[#2D3A28] transition focus-ring">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 13c0 2 1.2 3 3 3h6c1.8 0 3-1 3-3l1-7H5l1 7Z"/><path d="M9 13V6h6v7"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg>
+          <span class="hidden sm:inline">MY SAFAR</span><span class="sm:hidden">SAFAR</span>
+          <span id="cartCount" class="bg-[#C67B5C] text-white text-[11px] font-bold min-w-[20px] h-[20px] rounded-full flex items-center justify-center px-1">0</span>
+        </button>
+        <button id="menuBtn" class="lg:hidden w-10 h-10 rounded-full border border-[#E8D9C5] flex items-center justify-center bg-white focus-ring">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2F1E" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <!-- Mobile Nav -->
+  <div id="mobileNav" class="hidden lg:hidden border-t border-[#E8D9C5] bg-[#FDF8F0] px-4 py-4">
+    <div class="grid grid-cols-2 gap-2 text-sm font-medium">
+      <a href="#home" class="px-4 py-3 rounded-xl bg-white border border-[#E8D9C5] text-center">Home</a>
+      <a href="#story" class="px-4 py-3 rounded-xl bg-white border border-[#E8D9C5] text-center">Story</a>
+      <a href="#menu" class="px-4 py-3 rounded-xl bg-white border border-[#E8D9C5] text-center">Menu</a>
+      <a href="#experience" class="px-4 py-3 rounded-xl bg-white border border-[#E8D9C5] text-center">Experience</a>
+      <a href="#work" class="px-4 py-3 rounded-xl bg-white border border-[#E8D9C5] text-center">Work & Study</a>
+      <a href="#events" class="px-4 py-3 rounded-xl bg-white border border-[#E8D9C5] text-center">Events</a>
+      <a href="#location" class="col-span-2 px-4 py-3 rounded-xl bg-[#1E2F1E] text-white text-center">Location & Directions</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative overflow-hidden bg-[#FDF8F0]">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-10">
+    <div class="grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+      <!-- Left -->
+      <div class="lg:col-span-7 relative">
+        <div class="bg-white rounded-[28px] lg:rounded-[36px] p-6 sm:p-8 lg:p-10 border border-[#E8D9C5] shadow-[0_20px_60px_rgba(30,47,30,0.08)] relative overflow-hidden h-full flex flex-col">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#C67B5C]/10 to-[#C9A86A]/10 rounded-full blur-3xl -translate-y-20 translate-x-20 pointer-events-none"></div>
+          <div class="inline-flex items-center gap-2 bg-[#1E2F1E] text-[#FDF8F0] px-3 py-1.5 rounded-full text-[11px] tracking-[0.18em] uppercase font-semibold w-fit">
+            <span class="w-2 h-2 bg-[#C67B5C] rounded-full animate-pulse"></span> Gomti Nagar’s Traveller’s Home
+          </div>
+          <h1 class="font-serif font-bold text-[#1E2F1E] leading-[0.95] mt-5 text-[36px] sm:text-[46px] lg:text-[58px]">
+            Come for the<br>
+            <span class="italic font-normal text-[#8B5A3C]">chai.</span> Stay for<br>
+            the <span class="relative inline-block">stories.
+              <span class="absolute -bottom-1 left-0 w-full h-[8px] bg-[#C9A86A]/30 -rotate-1"></span>
+            </span>
+          </h1>
+          <p class="font-serif italic text-[#8B5A3C] mt-4 text-[18px] lg:text-[20px]">“A little place for big stories.”</p>
+          <p class="text-[#5A534E] text-[14px] lg:text-[15px] leading-relaxed mt-4 max-w-[520px]">
+            A small, cozy <span class="font-semibold text-[#1E2F1E]">traveller-inspired</span> Indian coffee house for chai, coffee, simple comfort food, conversations, books, work & slow moments. Warm wood, cane, maps & handwritten notes.
+          </p>
+          <div class="flex flex-wrap gap-3 mt-6">
+            <a href="#menu" class="bg-gradient-to-r from-[#C67B5C] to-[#B56A4A] text-white px-6 py-3 rounded-full font-semibold text-sm shadow-lg shadow-[#C67B5C]/20 hover:shadow-xl hover:scale-[1.02] transition flex items-center gap-2 focus-ring">
+              Explore the Menu
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#location" class="bg-white border border-[#1E2F1E] text-[#1E2F1E] px-6 py-3 rounded-full font-semibold text-sm hover:bg-[#1E2F1E] hover:text-white transition focus-ring">Visit MUSAFIR CAFÉ</a>
+            <button onclick="document.getElementById('cartBtn').click()" class="hidden sm:inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-sm bg-[#F5E6CC] text-[#1E2F1E] hover:bg-[#E8D9C5] transition focus-ring">Order Now — WhatsApp</button>
+          </div>
+          <div class="flex items-center gap-4 mt-6 pt-6 border-t border-[#F0E6D8] flex-wrap">
+            <div class="flex -space-x-2">
+              <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&q=80" alt="guest" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="guest" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80" alt="guest" class="w-8 h-8 rounded-full border-2 border-white object-cover">
+            </div>
+            <div class="text-xs leading-tight">
+              <div class="font-semibold text-[#1E2F1E]">Strangers Today. Stories Tomorrow.</div>
+              <div class="text-[#8B7F76]">Your table is waiting • No rush.</div>
+            </div>
+            <div class="ml-auto hidden sm:flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-[#8B5A3C]">
+              <span class="w-8 h-[1px] bg-[#C9A86A]"></span> UPI + Cash Accepted
+            </div>
+          </div>
+          <!-- handwritten -->
+          <div class="absolute bottom-4 right-6 hidden lg:block font-hand text-[13px] text-[#C67B5C] rotate-[-4deg]">One more chai? Obviously. ♡</div>
+        </div>
+      </div>
+      <!-- Right visuals -->
+      <div class="lg:col-span-5 grid grid-cols-12 gap-3 lg:gap-4">
+        <div class="col-span-7 space-y-3 lg:space-y-4">
+          <div class="rounded-[24px] overflow-hidden h-[220px] lg:h-[300px] relative border border-[#E8D9C5] shadow-lg">
+            <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=800&q=80" alt="Warm cozy café interior with wood tables and plants" class="w-full h-full object-cover" loading="eager">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 bg-white/90 backdrop-blur px-3 py-2 rounded-xl text-xs font-semibold text-[#1E2F1E] flex items-center gap-2">
+              <span class="w-2 h-2 bg-green-600 rounded-full"></span> Slow mornings here
+            </div>
+          </div>
+          <div class="rounded-[24px] overflow-hidden h-[160px] lg:h-[190px] relative border border-[#E8D9C5]">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80" alt="Latte art and coffee" class="w-full h-full object-cover" loading="lazy">
+            <div class="absolute top-3 left-3 bg-[#1E2F1E] text-white text-[10px] tracking-widest uppercase px-2.5 py-1 rounded-full font-bold">Musafir Special</div>
+          </div>
+        </div>
+        <div class="col-span-5 space-y-3 lg:space-y-4">
+          <div class="rounded-[24px] overflow-hidden h-[140px] lg:h-[180px] bg-[#1E2F1E] p-4 flex flex-col justify-between text-white relative">
+            <div class="absolute top-3 right-3 opacity-30">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C9A86A" stroke-width="1.2"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+            </div>
+            <div class="text-[11px] tracking-[0.16em] uppercase opacity-70 font-semibold">Chai • Coffee • Comfort</div>
+            <div class="font-serif text-[22px] leading-none">Chai,<br>because<br><span class="italic text-[#C9A86A]">therapy is</span><br>expensive.</div>
+            <div class="text-[11px] opacity-60">— wall note #42</div>
+          </div>
+          <div class="rounded-[24px] overflow-hidden h-[240px] lg:h-[310px] relative border border-[#E8D9C5]">
+            <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&q=80" alt="Books and chai on wooden café table" class="w-full h-full object-cover" loading="lazy">
+            <div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-black/60 to-transparent text-white">
+              <div class="text-xs font-semibold">Take a book. Leave a thought. 📚</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="py-10 lg:py-16">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-[#1E2F1E] rounded-[28px] lg:rounded-[36px] p-6 sm:p-8 lg:p-12 relative overflow-hidden reveal">
+      <div class="absolute inset-0 opacity-[0.06]" style="background-image:radial-gradient(#C9A86A 1px, transparent 1px);background-size:22px 22px"></div>
+      <div class="absolute -top-20 -right-20 w-96 h-96 bg-[#C67B5C]/20 rounded-full blur-[80px] pointer-events-none"></div>
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center relative">
+        <div class="lg:col-span-5">
+          <div class="text-[#C9A86A] text-[11px] tracking-[0.22em] uppercase font-bold mb-3 flex items-center gap-2">
+            <span class="w-6 h-[1px] bg-[#C9A86A]"></span> Our Story
+          </div>
+          <h2 class="font-serif text-white text-[30px] sm:text-[38px] lg:text-[42px] leading-[0.95] font-bold">
+            A little place<br>
+            for <span class="italic font-normal text-[#C9A86A]">big stories.</span>
+          </h2>
+          <div class="mt-6 space-y-4 text-[#D8D5CF]/90 text-[14px] leading-relaxed">
+            <p>Everyone is travelling somewhere — cities, careers, dreams or just a very busy Tuesday. MUSAFIR is that little stop in between.</p>
+            <p class="text-white/80">We are not a big, loud restaurant. We are a small, warm home for travellers: students, freelancers, first dates, solo readers and old friends. Come for chai, stay for conversations, work a little, read a little, leave lighter.</p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-white/10 text-white text-xs border border-white/10">Wood • Cane • Jute</span>
+            <span class="px-3 py-1.5 rounded-full bg-white/10 text-white text-xs border border-white/10">Maps • Postcards • Stamps</span>
+            <span class="px-3 py-1.5 rounded-full bg-[#C67B5C] text-white text-xs font-semibold">Premium yet affordable</span>
+          </div>
+        </div>
+        <div class="lg:col-span-7 grid grid-cols-12 gap-3 lg:gap-4">
+          <div class="col-span-5 space-y-3">
+            <div class="rounded-2xl overflow-hidden h-[180px] lg:h-[220px]">
+              <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&q=80" alt="Map and compass on wooden table" class="w-full h-full object-cover" loading="lazy">
+            </div>
+            <div class="bg-[#F5E6CC] rounded-2xl p-4 h-[150px] lg:h-[180px] flex flex-col justify-center">
+              <div class="text-3xl">✉️</div>
+              <div class="font-serif font-bold text-[#1E2F1E] mt-2 leading-tight">Write something<br>for the next<br><span class="italic text-[#8B5A3C]">Musafir.</span></div>
+              <div class="text-[11px] tracking-widest uppercase text-[#8B5A3C] font-bold mt-2">Postcard wall →</div>
+            </div>
+          </div>
+          <div class="col-span-7 space-y-3">
+            <div class="bg-[#C9A86A] rounded-2xl p-5 h-[140px] relative overflow-hidden">
+              <div class="absolute -right-6 -bottom-6 opacity-20 rotate-12">
+                <svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#1E2F1E" stroke-width="1"><circle cx="12" cy="12" r="7"/><path d="M12 9v3l2 2"/><path d="M12 5V3M12 21v-2M5 12H3M21 12h-2"/></svg>
+              </div>
+              <div class="relative">
+                <div class="text-[11px] tracking-[0.18em] uppercase font-bold text-[#1E2F1E]/60">Est. Lucknow</div>
+                <div class="font-serif font-bold text-[#1E2F1E] text-[20px] leading-none mt-1">Where are you<br>headed next?</div>
+                <div class="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-[#1E2F1E]">Explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+              </div>
+            </div>
+            <div class="rounded-2xl overflow-hidden h-[190px] lg:h-[240px]">
+              <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Friends conversing in warm café" class="w-full h-full object-cover" loading="lazy">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/10 flex flex-wrap gap-6 text-xs text-white/60">
+        <span>📍 Gomti Nagar, Lucknow</span>
+        <span>📖 Books • 💡 Warm lamps • 🌿 Plants</span>
+        <span class="font-hand text-[#C9A86A] text-sm">Come slow. Leave lighter. ♡</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="py-8 lg:py-12">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6 reveal">
+      <div>
+        <div class="text-[11px] tracking-[0.22em] uppercase font-bold text-[#C67B5C]">The Musafir Experience</div>
+        <h2 class="font-serif font-bold text-[#1E2F1E] text-[28px] lg:text-[36px] leading-none mt-1">More than a café.</h2>
+        <p class="text-sm text-[#6B6560] mt-2 max-w-[520px]">Small rituals that make MUSAFIR feel like your home in the city.</p>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 text-xs font-semibold text-[#1E2F1E] bg-white border border-[#E8D9C5] px-4 py-2 rounded-full">5 rituals • One warm community</div>
+    </div>
+
+    <div class="grid md:grid-cols-3 lg:grid-cols-5 gap-4 reveal">
+      <!-- Card 1 -->
+      <div class="bg-white rounded-[22px] border border-[#E8D9C5] p-5 relative overflow-hidden group hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="w-10 h-10 rounded-full bg-[#E8EDE3] flex items-center justify-center text-lg">🗺️</div>
+        <h3 class="font-serif font-bold text-[#1E2F1E] mt-4 leading-tight">Musafir Map</h3>
+        <p class="text-sm text-[#6B6560] mt-1 leading-relaxed">Pin where you came from.</p>
+        <div class="mt-4 text-[11px] font-bold tracking-widest uppercase text-[#C67B5C]">📍 Pin it</div>
+        <div class="absolute top-3 right-3 text-[11px] font-bold bg-[#F5E6CC] text-[#8B5A3C] px-2 py-1 rounded-full">COMING SOON</div>
+      </div>
+      <!-- Card 2 -->
+      <div class="bg-white rounded-[22px] border border-[#E8D9C5] p-5 relative group hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="w-10 h-10 rounded-full bg-[#FFF1E0] flex items-center justify-center text-lg">✍️</div>
+        <h3 class="font-serif font-bold text-[#1E2F1E] mt-4 leading-tight">Leave a Note</h3>
+        <p class="text-sm text-[#6B6560] mt-1 leading-relaxed">Write something for the next Musafir.</p>
+        <div class="mt-4 text-[11px] font-bold tracking-widest uppercase text-[#C67B5C]">💌 Write</div>
+        <div class="absolute top-3 right-3 text-[11px] font-bold bg-[#F5E6CC] text-[#8B5A3C] px-2 py-1 rounded-full">COMING SOON</div>
+      </div>
+      <!-- Card 3 -->
+      <div class="bg-white rounded-[22px] border border-[#E8D9C5] p-5 relative group hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="w-10 h-10 rounded-full bg-[#E8EDE3] flex items-center justify-center text-lg">📚</div>
+        <h3 class="font-serif font-bold text-[#1E2F1E] mt-4 leading-tight">Take a Book</h3>
+        <p class="text-sm text-[#6B6560] mt-1 leading-relaxed">Take a book. Leave a thought.</p>
+        <div class="mt-4 text-[11px] font-bold tracking-widest uppercase text-[#C67B5C]">📖 Browse</div>
+        <div class="absolute top-3 right-3 text-[11px] font-bold bg-[#F5E6CC] text-[#8B5A3C] px-2 py-1 rounded-full">COMING SOON</div>
+      </div>
+      <!-- Card 4 -->
+      <div class="bg-gradient-to-br from-[#1E2F1E] to-[#2D3A28] rounded-[22px] p-5 relative text-white group hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-lg">🛂</div>
+        <h3 class="font-serif font-bold mt-4 leading-tight">Musafir Passport</h3>
+        <p class="text-sm text-white/70 mt-1 leading-relaxed">Collect stamps. Unlock little surprises.</p>
+        <div class="mt-4 text-[11px] font-bold tracking-widest uppercase text-[#C9A86A]">✦ Collect stamps</div>
+        <div class="absolute top-3 right-3 text-[11px] font-bold bg-[#C9A86A] text-[#1E2F1E] px-2 py-1 rounded-full">COMING SOON</div>
+      </div>
+      <!-- Card 5 -->
+      <div class="bg-[#C67B5C] rounded-[22px] p-5 relative text-white group hover:shadow-lg hover:-translate-y-1 transition">
+        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg">🪑</div>
+        <h3 class="font-serif font-bold mt-4 leading-tight">The Waiting Chair</h3>
+        <p class="text-sm text-white/90 mt-1 leading-relaxed">Reserved for someone you haven’t met yet.</p>
+        <div class="mt-4 text-[11px] font-bold tracking-widest uppercase text-white">→ Sit. Talk.</div>
+        <div class="absolute top-3 right-3 text-[11px] font-bold bg-white text-[#C67B5C] px-2 py-1 rounded-full">ALWAYS OPEN</div>
+      </div>
+    </div>
+
+    <div class="mt-4 bg-white rounded-[22px] border border-[#E8D9C5] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 reveal">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-[#1E2F1E] text-white flex items-center justify-center">♡</div>
+        <div>
+          <div class="font-serif font-bold text-[#1E2F1E]">Strangers Today. Stories Tomorrow.</div>
+          <div class="text-xs text-[#6B6560]">Community Table • Come sit with us, even if you came alone.</div>
+        </div>
+      </div>
+      <div class="text-xs font-bold tracking-widest uppercase text-[#C67B5C] bg-[#FFF1E0] px-4 py-2 rounded-full">Community • No reservations needed</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAVOURITES -->
+<section class="py-6 lg:py-10">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto reveal">
+      <div class="inline-flex items-center gap-2 bg-[#1E2F1E] text-white px-4 py-1.5 rounded-full text-[11px] tracking-[0.18em] uppercase font-bold">★ The Musafir Favourites</div>
+      <h2 class="font-serif font-bold text-[#1E2F1E] text-[30px] lg:text-[40px] mt-4 leading-none">Loved by every<br><span class="italic font-normal text-[#C67B5C]">Musafir.</span></h2>
+      <p class="text-sm text-[#6B6560] mt-3">Our four little legends — chosen by travellers who kept coming back.</p>
+    </div>
+
+    <div id="favouritesGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mt-8 reveal">
+      <!-- injected via JS -->
+    </div>
+
+    <div class="mt-4 text-center">
+      <a href="#menu" class="inline-flex items-center gap-2 text-sm font-semibold text-[#1E2F1E] hover:text-[#C67B5C] transition">View full menu — 21 warm, chilled & comforting picks <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="py-8 lg:py-12">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6 reveal">
+      <div>
+        <div class="text-[11px] tracking-[0.22em] uppercase font-bold text-[#C67B5C]">Full Menu — 21 Picks</div>
+        <h2 class="font-serif font-bold text-[#1E2F1E] text-[28px] lg:text-[40px] leading-none mt-1">Chai, coffee, comfort.</h2>
+        <p class="text-sm text-[#6B6560] mt-2">Warm sips, hunger fixes, thanda and meetha safar.</p>
+      </div>
+      <div class="hidden lg:flex items-center gap-2 text-xs">
+        <span class="w-2 h-2 bg-[#C67B5C] rounded-full"></span> <span class="font-semibold">Premium • Cozy • Instagram-worthy</span>
+      </div>
+    </div>
+
+    <!-- Filters -->
+    <div class="bg-white border border-[#E8D9C5] rounded-[20px] p-2 sm:p-3 flex items-center gap-2 overflow-x-auto no-scrollbar reveal" id="filterBar">
+      <!-- buttons injected -->
+    </div>
+
+    <!-- Microcopy banner -->
+    <div id="microBanner" class="mt-4 rounded-2xl bg-gradient-to-r from-[#1E2F1E] to-[#2D3A28] text-white px-5 py-3 flex items-center justify-between text-sm reveal">
+      <span class="font-bold tracking-[0.14em] uppercase text-[12px]" id="bannerText">CHAI, BECAUSE THERAPY IS EXPENSIVE.</span>
+      <span class="hidden sm:inline text-white/60 text-xs">One more chai? Obviously. ♡</span>
+    </div>
+
+    <!-- Grid -->
+    <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-5 mt-6">
+      <!-- injected -->
+    </div>
+
+    <!-- Bottom microcopy strip -->
+    <div class="grid sm:grid-cols-3 gap-3 mt-8 text-center text-xs font-bold tracking-widest uppercase">
+      <div class="bg-[#1E2F1E] text-[#C9A86A] rounded-2xl py-3">Coffee, for people who need to function.</div>
+      <div class="bg-[#C67B5C] text-white rounded-2xl py-3">Thoda Thanda. ❄️</div>
+      <div class="bg-[#F5E6CC] text-[#1E2F1E] rounded-2xl py-3 border border-[#E8D9C5]">Meetha Safar. 🍮</div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK & STUDY -->
+<section id="work" class="py-8 lg:py-12">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-[28px] border border-[#E8D9C5] overflow-hidden grid lg:grid-cols-12 reveal">
+      <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10">
+        <div class="inline-flex items-center gap-2 bg-[#E8EDE3] text-[#1E2F1E] px-3 py-1.5 rounded-full text-[11px] tracking-[0.18em] uppercase font-bold">
+          <span class="w-2 h-2 bg-green-600 rounded-full"></span> Work & Study
+        </div>
+        <h2 class="font-serif font-bold text-[#1E2F1E] text-[30px] lg:text-[38px] leading-none mt-4">Your little<br><span class="italic font-normal text-[#C67B5C]">work stop.</span></h2>
+        <p class="text-sm text-[#6B6560] mt-3 leading-relaxed">For students, freelancers, creators, remote workers, travellers and solo visitors. Solo seating, community table, quiet corners, books, charging and Wi-Fi — made for slow, focused hours.</p>
+
+        <div class="grid sm:grid-cols-2 gap-3 mt-6">
+          <div class="bg-[#FDF8F0] rounded-2xl p-4 border border-[#F0E6D8]">
+            <div class="w-8 h-8 rounded-full bg-white border border-[#E8D9C5] flex items-center justify-center text-sm">💺</div>
+            <div class="font-semibold text-[#1E2F1E] text-sm mt-2">Solo seating & community table</div>
+            <div class="text-xs text-[#6B6560] mt-1">Find your corner or join the table.</div>
+          </div>
+          <div class="bg-[#FDF8F0] rounded-2xl p-4 border border-[#F0E6D8]">
+            <div class="w-8 h-8 rounded-full bg-white border border-[#E8D9C5] flex items-center justify-center text-sm">🔌</div>
+            <div class="font-semibold text-[#1E2F1E] text-sm mt-2">Charging & Wi-Fi</div>
+            <div class="text-xs text-[#6B6560] mt-1">Stay plugged in. Stay cozy.</div>
+          </div>
+          <div class="bg-[#FDF8F0] rounded-2xl p-4 border border-[#F0E6D8]">
+            <div class="w-8 h-8 rounded-full bg-white border border-[#E8D9C5] flex items-center justify-center text-sm">📚</div>
+            <div class="font-semibold text-[#1E2F1E] text-sm mt-2">Books & quiet corners</div>
+            <div class="text-xs text-[#6B6560] mt-1">Read, write, think a little.</div>
+          </div>
+          <div class="bg-[#FDF8F0] rounded-2xl p-4 border border-[#F0E6D8]">
+            <div class="w-8 h-8 rounded-full bg-white border border-[#E8D9C5] flex items-center justify-center text-sm">☕</div>
+            <div class="font-semibold text-[#1E2F1E] text-sm mt-2">Chai refills on loop</div>
+            <div class="text-xs text-[#6B6560] mt-1">Because ideas need chai.</div>
+          </div>
+        </div>
+
+        <div class="mt-6 inline-flex items-center gap-2 bg-amber-50 border border-amber-200 text-amber-800 px-4 py-2 rounded-full text-xs font-bold">
+          <span class="w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span> Wi-Fi & charging — Coming Soon
+        </div>
+        <div class="mt-3 text-xs text-[#8B7F76]">We’re setting up the perfect work setup. Until then, come for the vibe, stay for the chai.</div>
+      </div>
+      <div class="lg:col-span-5 relative bg-[#1E2F1E] p-4 lg:p-6">
+        <div class="rounded-[22px] overflow-hidden h-[320px] lg:h-full min-h-[320px] relative">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80" alt="Laptop and chai on café table with notebook" class="w-full h-full object-cover" loading="lazy">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+          <div class="absolute bottom-4 left-4 right-4 bg-white rounded-2xl p-4 shadow-xl">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&q=80" alt="student" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="font-semibold text-[#1E2F1E] text-sm">Came for coffee. Stayed for the vibes.</div>
+                <div class="text-xs text-[#6B6560]">— Musafir note, table 3</div>
+              </div>
+              <span class="ml-auto text-[#C67B5C]">♡</span>
+            </div>
+          </div>
+          <div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold text-[#1E2F1E]">No rush. You’re a Musafir.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AT MUSAFIR - Events -->
+<section id="events" class="py-8 lg:py-12">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-6 reveal">
+      <div>
+        <div class="text-[11px] tracking-[0.22em] uppercase font-bold text-[#C67B5C]">AT MUSAFIR</div>
+        <h2 class="font-serif font-bold text-[#1E2F1E] text-[28px] lg:text-[36px] leading-none mt-1">Gather. Listen. Share.</h2>
+        <p class="text-sm text-[#6B6560] mt-2">Small community gatherings — unplugged and human.</p>
+      </div>
+      <div class="bg-white border border-[#E8D9C5] rounded-full px-4 py-2 text-xs font-bold tracking-widest uppercase text-[#8B5A3C]">Community Calendar — Coming Soon</div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 reveal">
+      <div class="bg-white rounded-[22px] border border-[#E8D9C5] p-5 relative overflow-hidden">
+        <div class="absolute top-4 right-4 text-[10px] font-bold tracking-widest uppercase bg-[#FFF1E0] text-[#8B5A3C] px-2 py-1 rounded-full border border-[#E8D9C5]">Coming Soon</div>
+        <div class="w-10 h-10 rounded-full bg-[#E8EDE3] flex items-center justify-center">🤫</div>
+        <h3 class="font-serif font-bold text-[#1E2F1E] mt-4">Quiet Musafir</h3>
+        <p class="text-sm text-[#6B6560] mt-1">An hour of silent reading, journaling and chai. No phones, just pages.</p>
+        <div class="mt-4 text-xs font-semibold text-[#C67B5C]">Every Sunday morning • Stay tuned</div>
+      </div>
+      <div class="bg-white rounded-[22px] border border-[#E8D9C5] p-5 relative">
+        <div class="absolute top-4 right-4 text-[10px] font-bold tracking-widest uppercase bg-[#FFF1E0] text-[#8B5A3C] px-2 py-1 rounded-full border border-[#E8D9C5]">Coming Soon</div>
+        <div class="w-10 h-10 rounded-full bg-[#FFF1E0] flex items-center justify-center">🎤</div>
+        <h3 class="font-serif font-bold text-[#1E2F1E] mt-4">Open Mic</h3>
+        <p class="text-sm text-[#6B6560] mt-1">Poetry, stories, songs — your 5 minutes, our warm lights.</p>
+        <div class="mt-4 text-xs font-semibold text-[#C67B5C]">Fridays • Sign-up at the counter</div>
+      </div>
+      <div class="bg-white rounded-[22px] border border-[#E8D9C5] p-5 relative">
+        <div class="absolute top-4 right-4 text-[10px] font-bold tracking-widest uppercase bg-[#FFF1E0] text-[#8B5A3C] px-2 py-1 rounded-full border border-[#E8D9C5]">Coming Soon</div>
+        <div class="w-10 h-10 rounded-full bg-[#E8EDE3] flex items-center justify-center">🎸</div>
+        <h3 class="font-serif font-bold text-[#1E2F1E] mt-4">Musafir Unplugged</h3>
+        <p class="text-sm text-[#6B6560] mt-1">Acoustic evenings, low volume, high feels.</p>
+        <div class="mt-4 text-xs font-semibold text-[#C67B5C]">Saturday sundowner • Limited seats</div>
+      </div>
+      <div class="bg-white rounded-[22px] border border-[#E8D9C5] p-5 relative">
+        <div class="absolute top-4 right-4 text-[10px] font-bold tracking-widest uppercase bg-[#FFF1E0] text-[#8B5A3C] px-2 py-1 rounded-full border border-[#E8D9C5]">Coming Soon</div>
+        <div class="w-10 h-10 rounded-full bg-[#F5E6CC] flex items-center justify-center">🧭</div>
+        <h3 class="font-serif font-bold text-[#1E2F1E] mt-4">Traveller Stories</h3>
+        <p class="text-sm text-[#6B6560] mt-1">Real travellers, real stories — maps, miles and chai.</p>
+        <div class="mt-4 text-xs font-semibold text-[#C67B5C]">Monthly • Host with us</div>
+      </div>
+      <div class="bg-white rounded-[22px] border border-[#E8D9C5] p-5 relative">
+        <div class="absolute top-4 right-4 text-[10px] font-bold tracking-widest uppercase bg-[#FFF1E0] text-[#8B5A3C] px-2 py-1 rounded-full border border-[#E8D9C5]">Coming Soon</div>
+        <div class="w-10 h-10 rounded-full bg-[#FFF1E0] flex items-center justify-center">🥐</div>
+        <h3 class="font-serif font-bold text-[#1E2F1E] mt-4">Slow Breakfast</h3>
+        <p class="text-sm text-[#6B6560] mt-1">Parathas, chai pot and long conversations before the city wakes.</p>
+        <div class="mt-4 text-xs font-semibold text-[#C67B5C]">Weekend 8 — 11 AM</div>
+      </div>
+      <div class="bg-gradient-to-br from-[#1E2F1E] to-[#2D3A28] rounded-[22px] p-5 text-white relative overflow-hidden">
+        <div class="absolute -right-6 -top-6 opacity-10"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1"><circle cx="12" cy="12" r="8"/></svg></div>
+        <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">🪵</div>
+        <h3 class="font-serif font-bold mt-4">Community Table</h3>
+        <p class="text-sm text-white/70 mt-1">Long table, shared plates, strangers who leave as friends.</p>
+        <div class="mt-4 text-xs font-bold tracking-widest uppercase text-[#C9A86A]">No booking • Just show up</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="py-6">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-[#F5E6CC] rounded-[28px] border border-[#E8D9C5] p-6 lg:p-8 flex flex-col lg:flex-row items-center gap-6 reveal">
+      <div class="flex-1">
+        <div class="text-[11px] tracking-[0.18em] uppercase font-bold text-[#8B5A3C]">Community Wall</div>
+        <h3 class="font-serif font-bold text-[#1E2F1E] text-[24px] lg:text-[30px] leading-none mt-2">“Your table is waiting.”</h3>
+        <p class="text-sm text-[#6B6560] mt-2 max-w-xl">Leave a postcard, take a postcard. Some notes travel farther than people do. <span class="font-hand text-[#C67B5C] text-[16px]">Where are you headed next? ✈️</span></p>
+        <div class="flex flex-wrap gap-2 mt-4 text-[11px] font-bold tracking-widest uppercase">
+          <span class="bg-white px-3 py-1.5 rounded-full border border-[#E8D9C5]">Passport Stamps ✈</span>
+          <span class="bg-white px-3 py-1.5 rounded-full border border-[#E8D9C5]">Postcards ✉</span>
+          <span class="bg-white px-3 py-1.5 rounded-full border border-[#E8D9C5]">Handwritten Notes ♡</span>
+        </div>
+      </div>
+      <div class="w-full lg:w-[420px] grid grid-cols-3 gap-3">
+        <div class="bg-white rounded-2xl p-3 rotate-[-2deg] shadow-md border border-[#E8D9C5]">
+          <div class="text-[10px] tracking-widest uppercase font-bold text-[#C67B5C]">Postcard #118</div>
+          <div class="font-hand text-[14px] leading-tight mt-1 text-[#1E2F1E]">“Came for chai. Found a friend. Will be back.”</div>
+          <div class="text-[11px] text-[#8B7F76] mt-2">— A. Musafir</div>
+        </div>
+        <div class="bg-[#1E2F1E] rounded-2xl p-3 rotate-[1deg] shadow-md text-white">
+          <div class="text-[10px] tracking-widest uppercase font-bold text-[#C9A86A]">Stamped</div>
+          <div class="font-serif font-bold text-sm leading-tight mt-1">MUSAFIR<br>LUCKNOW</div>
+          <div class="text-[10px] opacity-60 mt-2">12.04.2024 • Gomti Nagar</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3 rotate-[2deg] shadow-md border border-[#E8D9C5]">
+          <div class="text-[10px] tracking-widest uppercase font-bold text-[#C67B5C]">Note #42</div>
+          <div class="font-hand text-[14px] leading-tight mt-1 text-[#1E2F1E]">“Diet starts tomorrow = Brownie today!”</div>
+          <div class="text-[11px] text-[#8B7F76] mt-2">— hungry musafir</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="py-8 lg:py-12">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-6 reveal">
+      <div class="lg:col-span-5 bg-white rounded-[28px] border border-[#E8D9C5] p-6 lg:p-8">
+        <div class="text-[11px] tracking-[0.22em] uppercase font-bold text-[#C67B5C]">Find Your Stop</div>
+        <h2 class="font-serif font-bold text-[#1E2F1E] text-[28px] lg:text-[34px] leading-none mt-2">MUSAFIR CAFÉ<br><span class="italic font-normal text-[#8B5A3C]">Gomti Nagar, Lucknow</span></h2>
+        <p class="text-sm text-[#6B6560] mt-3 leading-relaxed">Uttar Pradesh, India — your warm corner in the city for chai, coffee, comfort food and conversations.</p>
+
+        <div class="mt-6 space-y-3">
+          <div class="flex items-center gap-3 bg-[#FDF8F0] border border-[#F0E6D8] rounded-2xl px-4 py-3">
+            <div class="w-9 h-9 rounded-full bg-[#1E2F1E] text-white flex items-center justify-center text-sm">📍</div>
+            <div>
+              <div class="font-semibold text-[#1E2F1E] text-sm">Gomti Nagar, Lucknow</div>
+              <div class="text-xs text-[#6B6560]">Uttar Pradesh, India</div>
+            </div>
+          </div>
+          <a href="https://wa.me/919648261916" target="_blank" class="flex items-center gap-3 bg-[#E8F5E9] border border-[#C8E6C9] rounded-2xl px-4 py-3 hover:bg-[#C8E6C9] transition focus-ring">
+            <div class="w-9 h-9 rounded-full bg-[#25D366] text-white flex items-center justify-center text-sm">✆</div>
+            <div>
+              <div class="font-semibold text-[#1E2F1E] text-sm">WhatsApp MUSAFIR</div>
+              <div class="text-xs text-[#2E7D32] font-semibold">+91 96482 61916</div>
+            </div>
+            <span class="ml-auto text-[#2E7D32]">→</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-6">
+          <a href="https://www.google.com/maps/search/Gomti+Nagar+Lucknow" target="_blank" class="flex-1 min-w-[140px] bg-[#1E2F1E] text-white px-5 py-3 rounded-full font-semibold text-sm text-center hover:bg-black transition focus-ring flex items-center justify-center gap-2">
+            Get Directions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </a>
+          <a href="https://wa.me/919648261916?text=Hi%20MUSAFIR%20CAF%C3%89%20—%20I%20want%20to%20order" target="_blank" class="flex-1 min-w-[140px] bg-white border border-[#1E2F1E] text-[#1E2F1E] px-5 py-3 rounded-full font-semibold text-sm text-center hover:bg-[#1E2F1E] hover:text-white transition focus-ring">WhatsApp Us</a>
+        </div>
+
+        <div class="mt-6 p-4 bg-[#F5E6CC]/50 rounded-2xl border border-[#E8D9C5]">
+          <div class="text-xs font-bold tracking-widest uppercase text-[#8B5A3C]">A note</div>
+          <div class="text-xs text-[#6B6560] mt-1 leading-relaxed">We keep it simple and honest. No fake ratings, hours or social handles here — just good chai, real conversations and a warm light on. For updates, WhatsApp us on <span class="font-semibold text-[#1E2F1E]">+91 96482 61916</span>.</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-[28px] overflow-hidden border border-[#E8D9C5] bg-[#E8EDE3] relative min-h-[380px] lg:min-h-[520px]">
+        <iframe class="absolute inset-0 w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Gomti+Nagar+Lucknow+Uttar+Pradesh&z=14&output=embed"></iframe>
+        <div class="absolute bottom-4 left-4 right-4 lg:left-6 lg:right-auto bg-white rounded-2xl p-4 shadow-xl border border-[#E8D9C5] max-w-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#1E2F1E] flex items-center justify-center text-[#C9A86A] font-serif font-bold">म</div>
+            <div>
+              <div class="font-serif font-bold text-[#1E2F1E] leading-none">MUSAFIR CAFÉ</div>
+              <div class="text-xs text-[#6B6560]">Gomti Nagar • Lucknow</div>
+            </div>
+            <span class="ml-auto bg-[#E8F5E9] text-[#2E7D32] text-[11px] font-bold px-2.5 py-1 rounded-full">Open</span>
+          </div>
+          <div class="mt-3 text-xs text-[#6B6560]">Chai • Coffee • Comfort • Conversations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="py-8 lg:py-12">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-gradient-to-br from-[#1E2F1E] via-[#1E2F1E] to-[#2D3A28] rounded-[28px] lg:rounded-[36px] p-8 lg:p-12 text-center relative overflow-hidden reveal">
+      <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(#C9A86A 1px, transparent 1px);background-size:20px 20px"></div>
+      <div class="absolute -top-24 -left-24 w-72 h-72 bg-[#C67B5C]/20 rounded-full blur-[60px]"></div>
+      <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-[#C9A86A]/20 rounded-full blur-[60px]"></div>
+      <div class="relative">
+        <div class="inline-flex items-center gap-2 bg-white/10 text-white px-4 py-1.5 rounded-full text-[11px] tracking-[0.18em] uppercase font-bold border border-white/10">Final Notes</div>
+        <h2 class="font-serif font-bold text-white text-[32px] sm:text-[44px] lg:text-[56px] leading-none mt-5">Come slow.<br><span class="italic font-normal text-[#C9A86A]">Leave lighter.</span></h2>
+        <p class="text-white/70 text-sm lg:text-[15px] max-w-xl mx-auto mt-4 leading-relaxed">A little place in Gomti Nagar for your busy days, quiet evenings and all the stories in between. Your table is waiting.</p>
+        <div class="flex flex-wrap justify-center gap-3 mt-8">
+          <a href="#menu" class="bg-[#C67B5C] text-white px-7 py-3 rounded-full font-semibold text-sm hover:bg-[#B56A4A] transition focus-ring">Explore the Menu</a>
+          <a href="https://wa.me/919648261916" target="_blank" class="bg-white text-[#1E2F1E] px-7 py-3 rounded-full font-semibold text-sm hover:bg-[#F5E6CC] transition focus-ring">WhatsApp MUSAFIR</a>
+        </div>
+        <div class="mt-8 flex flex-wrap justify-center gap-2 text-[11px] font-bold tracking-widest uppercase text-white/60">
+          <span class="bg-white/10 px-3 py-1.5 rounded-full border border-white/10">No rush. You’re a Musafir.</span>
+          <span class="bg-white/10 px-3 py-1.5 rounded-full border border-white/10">One more chai? Obviously.</span>
+          <span class="bg-white/10 px-3 py-1.5 rounded-full border border-white/10">Where are you headed next? ✈</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-[#E8D9C5] bg-white mt-4">
+  <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid md:grid-cols-12 gap-8">
+      <div class="md:col-span-5">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-[#1E2F1E] flex items-center justify-center text-[#C9A86A] font-serif font-bold">म</div>
+          <div>
+            <div class="font-serif font-extrabold tracking-[0.12em] text-[#1E2F1E]">MUSAFIR CAFÉ</div>
+            <div class="text-[11px] tracking-[0.16em] uppercase text-[#8B5A3C] font-semibold">Chai • Coffee • Comfort • Conversations</div>
+          </div>
+        </div>
+        <p class="text-sm text-[#6B6560] mt-4 leading-relaxed max-w-sm">A little traveller’s home in Gomti Nagar, Lucknow — warm wood, maps, postcards and everyday comfort.</p>
+        <div class="mt-4 inline-flex items-center gap-2 bg-[#FDF8F0] border border-[#E8D9C5] px-3 py-2 rounded-full text-xs">
+          <span class="w-2 h-2 bg-green-600 rounded-full"></span> <span class="font-semibold text-[#1E2F1E]">Gomti Nagar, Lucknow, UP, India</span> • UPI + Cash Accepted
+        </div>
+      </div>
+      <div class="md:col-span-3">
+        <div class="font-bold text-[#1E2F1E] text-sm tracking-widest uppercase">Navigate</div>
+        <div class="mt-3 grid grid-cols-2 gap-2 text-sm text-[#6B6560]">
+          <a href="#home" class="hover:text-[#C67B5C]">Home</a>
+          <a href="#story" class="hover:text-[#C67B5C]">Story</a>
+          <a href="#menu" class="hover:text-[#C67B5C]">Menu</a>
+          <a href="#experience" class="hover:text-[#C67B5C]">Experience</a>
+          <a href="#work" class="hover:text-[#C67B5C]">Work & Study</a>
+          <a href="#events" class="hover:text-[#C67B5C]">Events</a>
+          <a href="#location" class="hover:text-[#C67B5C]">Location</a>
+          <button onclick="document.getElementById('cartBtn').click()" class="text-left hover:text-[#C67B5C]">My Safar</button>
+        </div>
+      </div>
+      <div class="md:col-span-4">
+        <div class="font-bold text-[#1E2F1E] text-sm tracking-widest uppercase">Contact</div>
+        <div class="mt-3 space-y-2 text-sm">
+          <a href="https://wa.me/919648261916" target="_blank" class="flex items-center gap-2 text-[#1E2F1E] font-semibold hover:text-[#C67B5C]"><span class="w-8 h-8 rounded-full bg-[#E8F5E9] flex items-center justify-center text-xs">✆</span> +91 96482 61916 — WhatsApp</a>
+          <div class="text-xs text-[#6B6560] leading-relaxed">For orders, directions and community updates, WhatsApp us. We reply warm and quick — like chai should be.</div>
+          <div class="flex gap-2 mt-3">
+            <a href="https://www.google.com/maps/search/Gomti+Nagar+Lucknow" target="_blank" class="px-4 py-2 rounded-full bg-[#1E2F1E] text-white text-xs font-bold">Get Directions</a>
+            <a href="https://wa.me/919648261916" target="_blank" class="px-4 py-2 rounded-full bg-white border border-[#E8D9C5] text-xs font-bold">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-8 pt-6 border-t border-[#F0E6D8] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#8B7F76]">
+      <div>© 2024 MUSAFIR CAFÉ, Gomti Nagar, Lucknow. Made slowly, with chai.</div>
+      <div class="font-hand text-[#C67B5C] text-sm">Come slow. Leave lighter. ♡</div>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+  <div id="cartOverlay" class="absolute inset-0 bg-[#1E2F1E]/40 backdrop-blur-sm"></div>
+  <div class="absolute right-0 top-0 h-full w-full max-w-[440px] bg-[#FDF8F0] shadow-2xl flex flex-col overflow-hidden">
+    <div class="px-5 sm:px-6 py-5 border-b border-[#E8D9C5] bg-white flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full bg-[#1E2F1E] text-white flex items-center justify-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 13c0 2 1.2 3 3 3h6c1.8 0 3-1 3-3l1-7H5l1 7Z"/><path d="M9 13V6h6v7"/></svg></div>
+        <div>
+          <div class="font-serif font-bold text-[#1E2F1E] leading-none">MY SAFAR</div>
+          <div class="text-[11px] tracking-widest uppercase text-[#8B5A3C] font-bold"><span id="drawerCount">0</span> items • Your little order</div>
+        </div>
+      </div>
+      <button id="closeCart" class="w-9 h-9 rounded-full bg-[#F5E6CC] border border-[#E8D9C5] flex items-center justify-center hover:bg-[#E8D9C5] transition focus-ring">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1E2F1E" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto no-scrollbar">
+      <div id="cartItems" class="p-5 sm:p-6 space-y-3">
+        <!-- items -->
+      </div>
+
+      <div id="emptyState" class="px-6 py-12 text-center">
+        <div class="w-16 h-16 mx-auto rounded-full bg-white border border-[#E8D9C5] flex items-center justify-center text-2xl">🧳</div>
+        <div class="font-serif font-bold text-[#1E2F1E] mt-4">Your Safar is empty.</div>
+        <p class="text-sm text-[#6B6560] mt-1 max-w-[280px] mx-auto">Find something warm, chilled or comforting.</p>
+        <a href="#menu" onclick="closeDrawer()" class="inline-block mt-4 bg-[#1E2F1E] text-white px-5 py-2.5 rounded-full text-sm font-semibold">Explore the Menu</a>
+        <div class="mt-6 text-[11px] tracking-widest uppercase font-bold text-[#C67B5C]">One more chai? Obviously.</div>
+      </div>
+
+      <div id="cartFormWrap" class="px-5 sm:px-6 pb-6">
+        <div class="bg-white rounded-2xl border border-[#E8D9C5] p-5">
+          <div class="font-bold text-[#1E2F1E] text-sm">Complete your order</div>
+          <div class="text-xs text-[#6B6560] mt-1">We’ll send it via WhatsApp to the café — no online payment, just UPI + Cash at the counter.</div>
+
+          <div class="mt-4 space-y-3">
+            <div>
+              <label class="text-[11px] font-bold tracking-widest uppercase text-[#1E2F1E]">Name *</label>
+              <input id="custName" type="text" placeholder="Your name" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-[#E8D9C5] bg-[#FDF8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C67B5C]/30 focus:border-[#C67B5C]">
+              <div id="errName" class="hidden text-xs text-red-600 mt-1">Please enter your name.</div>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold tracking-widest uppercase text-[#1E2F1E]">Mobile Number *</label>
+              <input id="custMobile" type="tel" placeholder="10-digit mobile number" maxlength="10" class="mt-1 w-full px-3 py-2.5 rounded-xl border border-[#E8D9C5] bg-[#FDF8F0] text-sm focus:outline-none focus:ring-2 focus:ring-[#C67B5C]/30 focus:border-[#C67B5C]">
+              <div id="errMobile" class="hidden text-xs text-red-600 mt-1">Enter a valid 10-digit mobile number.</div>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold tracking-widest uppercase text-[#1E2F1E]">Order Type *</label>
+              <div class="mt-1 grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="orderType" value="Dine-in" class="peer sr-only" checked>
+                  <div class="peer-checked:bg-[#1E2F1E] peer-checked:text-white peer-checked:border-[#1E2F1E] bg-white border border-[#E8D9C5] rounded-xl px-3 py-2.5 text-sm font-semibold text-center transition">Dine-in</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="orderType" value="Pickup" class="peer sr-only">
+                  <div class="peer-checked:bg-[#1E2F1E] peer-checked:text-white peer-checked:border-[#1E2F1E] bg-white border border-[#E8D9C5] rounded-xl px-3 py-2.5 text-sm font-semibold text-center transition">Pickup</div>
+                </label>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 bg-[#E8F5E9] border border-[#C8E6C9] rounded-xl px-3 py-2 text-xs font-semibold text-[#2E7D32]">
+              <span class="w-2 h-2 bg-[#2E7D32] rounded-full"></span> UPI + Cash Accepted
+              <span class="ml-auto text-[11px] font-normal text-[#1B5E20]">No online payment — WhatsApp order</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-[#E8D9C5] bg-white p-5 sm:p-6">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-[#6B6560]">Subtotal</span>
+        <span id="subtotalEl" class="font-bold text-[#1E2F1E]">₹0</span>
+      </div>
+      <div class="flex items-center justify-between text-[13px] font-bold mt-1">
+        <span class="text-[#1E2F1E]">Total</span>
+        <span id="totalEl" class="font-extrabold text-[#1E2F1E] text-[18px]">₹0</span>
+      </div>
+      <button id="whatsappOrderBtn" class="w-full mt-4 bg-[#25D366] hover:bg-[#1EBE5A] text-white font-bold py-3.5 rounded-full flex items-center justify-center gap-2 transition focus-ring">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 2a10 10 0 0 0-8.6 15.2L2 22l4.9-1.3A10 10 0 1 0 12 2Zm0 17.8a7.8 7.8 0 0 1-4-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.8 7.8 0 1 1 12 19.8Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.1-.6.8-.7 1-.2.2-.4.1a6.5 6.5 0 0 1-1.9-1.2 7 7 0 0 1-1.3-1.6c-.1-.2 0-.4.1-.5l.4-.5c.1-.1.1-.2.2-.4v-.4c0-.1-.5-1.2-.7-1.6s-.4-.4-.5-.4h-.4c-.1 0-.4.1-.6.4s-.7.7-.7 1.7.7 2  .8 2.1 1.4 2.1 3.4 3c.5.2.9.3 1.2.4.5.1.9.1 1.2.1.4 0 1.4-.6 1.6-1.1s.2-1 .1-1.1-.2-.1-.4-.2Z"/></svg>
+        Order on WhatsApp
+      </button>
+      <div class="flex items-center justify-between mt-3">
+        <button id="clearCartBtn" class="text-xs font-bold tracking-widest uppercase text-[#8B5A3C] hover:text-[#C67B5C]">Clear cart</button>
+        <span class="text-[11px] text-[#8B7F76]">To +91 96482 61916</span>
+      </div>
+      <div class="text-center text-[11px] text-[#8B7F76] mt-3">By ordering, you agree to share details via WhatsApp. Future: Razorpay / UPI ready.</div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#1E2F1E] text-white px-5 py-3 rounded-full text-sm font-semibold shadow-xl hidden items-center gap-2 z-50">
+  <span class="w-6 h-6 rounded-full bg-[#C67B5C] flex items-center justify-center text-xs">✓</span>
+  <span id="toastMsg">Added to My Safar</span>
+</div>
+
+<script>
+const menuData = [
+  {id:'adrak-chai', category:'chai', name:'Adrak Chai', price:60, description:'Ginger tea, warm and familiar.', image:'https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80&auto=format&fit=crop', alt:'Steaming ginger chai in kulhad', isFavourite:false},
+  {id:'masala-chai', category:'chai', name:'Masala Chai', price:70, description:'Our everyday little escape.', image:'https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=600&q=80&auto=format&fit=crop', alt:'Masala chai with spices cinnamon and cardamom', isFavourite:false},
+  {id:'elaichi-chai', category:'chai', name:'Elaichi Chai', price:70, description:'Cardamom, comfort, conversation.', image:'https://images.unsplash.com/photo-1544787219-7f47cc556763?w=600&q=80&auto=format&fit=crop', alt:'Creamy cardamom chai with pods', isFavourite:false},
+  {id:'musafir-chai-pot', category:'chai', name:'Musafir Chai Pot', price:180, description:'2 cups + little munchies.', image:'https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?w=600&q=80&auto=format&fit=crop', alt:'Chai pot with two cups and munchies', isFavourite:true},
+  {id:'americano', category:'coffee', name:'Americano', price:110, description:'Simple. Strong. No drama.', image:'https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80&auto=format&fit=crop', alt:'Black americano coffee in ceramic cup', isFavourite:false},
+  {id:'cappuccino', category:'coffee', name:'Cappuccino', price:140, description:'Creamy coffee for slow moments.', image:'https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600&q=80&auto=format&fit=crop', alt:'Creamy cappuccino with foam', isFavourite:false},
+  {id:'cafe-latte', category:'coffee', name:'Café Latte', price:150, description:'Smooth, mellow and cozy.', image:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80&auto=format&fit=crop', alt:'Smooth latte in cafe', isFavourite:false},
+  {id:'cold-coffee', category:'coffee', name:'Cold Coffee', price:160, description:'Chilled, creamy, gone too soon.', image:'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=600&q=80&auto=format&fit=crop', alt:'Chilled creamy cold coffee in glass', isFavourite:false},
+  {id:'musafir-special', category:'coffee', name:'Musafir Special', price:180, description:'Our signature coffee.', image:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80&auto=format&fit=crop', alt:'Signature Musafir coffee with branding', isFavourite:true},
+  {id:'aloo-paratha', category:'bhukkad', name:'Aloo Paratha & Dahi', price:130, description:'Classic comfort, café style.', image:'https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600&q=80&auto=format&fit=crop', alt:'Golden aloo paratha with dahi', isFavourite:false},
+  {id:'paneer-paratha', category:'bhukkad', name:'Paneer Paratha & Dahi', price:160, description:'Stuffed, filling, happy.', image:'https://images.unsplash.com/photo-1626100134130-3406f68d9e2c?w=600&q=80&auto=format&fit=crop', alt:'Paneer paratha with dahi', isFavourite:false},
+  {id:'bombay-toast', category:'bhukkad', name:'Bombay Masala Toast', price:150, description:'Crispy, spicy, nostalgic.', image:'https://images.unsplash.com/photo-1521390188846-e2a3a97453a0?w=600&q=80&auto=format&fit=crop', alt:'Crispy Bombay masala toast', isFavourite:false},
+  {id:'paneer-tikka-sandwich', category:'bhukkad', name:'Paneer Tikka Sandwich', price:180, description:'A proper little hunger fix.', image:'https://images.unsplash.com/photo-1550507992-eb63ffee0847?w=600&q=80&auto=format&fit=crop', alt:'Grilled paneer tikka sandwich', isFavourite:false},
+  {id:'musafir-maggi', category:'bhukkad', name:'Musafir Maggi', price:160, description:'Late-night traveller energy.', image:'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80&auto=format&fit=crop', alt:'Cozy masala Maggi bowl', isFavourite:true},
+  {id:'masala-fries', category:'bhukkad', name:'Masala Fries', price:110, description:'Crispy with a little kick.', image:'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600&q=80&auto=format&fit=crop', alt:'Crispy Indian masala fries', isFavourite:false},
+  {id:'nimbu-pani', category:'cold', name:'Nimbu Pani', price:80, description:'Freshness in a glass.', image:'https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=600&q=80&auto=format&fit=crop', alt:'Nimbu pani lemonade with lemon slice', isFavourite:false},
+  {id:'masala-chaas', category:'cold', name:'Masala Chaas', price:90, description:'Cool, salty, refreshing.', image:'https://images.unsplash.com/photo-1544148103-082c58267fc1?w=600&q=80&auto=format&fit=crop', alt:'Chilled spiced masala chaas', isFavourite:false},
+  {id:'aam-panna', category:'cold', name:'Aam Panna', price:100, description:'Summer in a glass.', image:'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?w=600&q=80&auto=format&fit=crop', alt:'Chilled aam panna raw mango drink', isFavourite:false},
+  {id:'sweet-lassi', category:'cold', name:'Sweet Lassi', price:120, description:'Thick, sweet, comforting.', image:'https://images.unsplash.com/photo-1525385133512-2f3bdd039054?w=600&q=80&auto=format&fit=crop', alt:'Creamy sweet lassi', isFavourite:false},
+  {id:'brownie', category:'dessert', name:'Brownie & Ice Cream', price:160, description:'Because diet starts tomorrow.', image:'https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600&q=80&auto=format&fit=crop', alt:'Warm brownie with vanilla ice cream', isFavourite:false},
+  {id:'shahi-tukda', category:'dessert', name:'Musafir Shahi Tukda', price:160, description:'A sweet little detour.', image:'https://images.unsplash.com/photo-1488477181946-64290103bbb0?w=600&q=80&auto=format&fit=crop', alt:'Elegant shahi tukda with cream and nuts', isFavourite:true},
+];
+
+const filters = [
+  {key:'all', label:'All'},
+  {key:'chai', label:'Chai'},
+  {key:'coffee', label:'Coffee'},
+  {key:'bhukkad', label:'Bhukkad Corner'},
+  {key:'cold', label:'Cold'},
+  {key:'dessert', label:'Dessert'},
+  {key:'favourites', label:'Musafir Favourites ★'},
+];
+
+const bannerMap = {
+  all:'CHAI, BECAUSE THERAPY IS EXPENSIVE.',
+  chai:'CHAI, BECAUSE THERAPY IS EXPENSIVE.',
+  coffee:'COFFEE, FOR PEOPLE WHO NEED TO FUNCTION.',
+  bhukkad:'ONE MORE CHAI? OBVIOUSLY. ♡',
+  cold:'THODA THANDA. ❄️',
+  dessert:'MEETHA SAFAR. 🍮',
+  favourites:'MUSAFIR FAVOURITES — LOVED BY TRAVELLERS. ★'
+};
+
+let activeFilter = 'all';
+let cart = [];
+
+const menuGrid = document.getElementById('menuGrid');
+const favouritesGrid = document.getElementById('favouritesGrid');
+const filterBar = document.getElementById('filterBar');
+const bannerText = document.getElementById('bannerText');
+
+function renderFilters(){
+  filterBar.innerHTML = filters.map(f=>`
+    <button data-filter="${f.key}" class="filterBtn whitespace-nowrap px-4 py-2 rounded-full text-sm font-semibold border transition focus-ring ${activeFilter===f.key?'bg-[#1E2F1E] text-white border-[#1E2F1E] shadow-md':'bg-white text-[#1E2F1E] border-[#E8D9C5] hover:bg-[#F5E6CC]'}">
+      ${f.label}
+    </button>
+  `).join('');
+  document.querySelectorAll('.filterBtn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      activeFilter = btn.dataset.filter;
+      renderFilters();
+      renderMenu();
+      bannerText.textContent = bannerMap[activeFilter] || bannerMap.all;
+    });
+  });
+}
+
+function cardHTML(item, featured=false){
+  return `
+  <div class="group bg-white rounded-[22px] border border-[#E8D9C5] overflow-hidden flex flex-col hover:shadow-xl hover:-translate-y-1 transition duration-300">
+    <div class="relative h-[190px] overflow-hidden bg-[#F5E6CC]">
+      <img src="${item.image}" alt="${item.alt}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.06] transition duration-500">
+      <div class="absolute top-3 left-3 flex gap-2">
+        <span class="text-[11px] font-bold tracking-widest uppercase bg-white/90 backdrop-blur px-2.5 py-1 rounded-full border border-[#E8D9C5] text-[#1E2F1E]">${item.category==='bhukkad'?'BHUKKAD CORNER':item.category.toUpperCase()}</span>
+      </div>
+      ${item.isFavourite?`<div class="absolute top-3 right-3 bg-gradient-to-r from-[#C67B5C] to-[#D99A6A] text-white text-[11px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full shadow-md">★ FAVOURITE</div>`:''}
+      <div class="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-black/35 to-transparent pointer-events-none"></div>
+      <div class="absolute bottom-3 right-3 bg-[#1E2F1E] text-white text-xs font-bold px-2.5 py-1 rounded-full">₹${item.price}</div>
+    </div>
+    <div class="p-4 flex-1 flex flex-col">
+      <h3 class="font-serif font-bold text-[#1E2F1E] leading-tight text-[15px]">${item.name}</h3>
+      <p class="text-[13px] text-[#6B6560] mt-1 leading-relaxed flex-1">“${item.description}”</p>
+      <button onclick="addToCart('${item.id}')" class="mt-4 w-full bg-white border border-[#1E2F1E] text-[#1E2F1E] py-2.5 rounded-full text-[13px] font-bold tracking-wide hover:bg-[#1E2F1E] hover:text-white transition focus-ring flex items-center justify-center gap-2">
+        ADD TO MY SAFAR <span class="w-6 h-6 rounded-full bg-[#F5E6CC] text-[#1E2F1E] flex items-center justify-center text-xs group-hover:bg-white transition">+</span>
+      </button>
+    </div>
+  </div>
+  `;
+}
+
+function renderFavourites(){
+  const favs = menuData.filter(m=>m.isFavourite);
+  favouritesGrid.innerHTML = favs.map(item=>`
+    <div class="bg-white rounded-[24px] border border-[#E8D9C5] overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300 group">
+      <div class="relative h-[220px] overflow-hidden">
+        <img src="${item.image}" alt="${item.alt}" loading="lazy" class="w-full h-full object-cover group-hover:scale-[1.06] transition duration-500">
+        <div class="absolute top-3 left-3 bg-[#1E2F1E] text-white text-[11px] font-bold tracking-widest uppercase px-3 py-1 rounded-full">MUSAFIR FAVOURITE ★</div>
+        <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full text-xs font-bold text-[#1E2F1E]">₹${item.price}</div>
+      </div>
+      <div class="p-5">
+        <h3 class="font-serif font-bold text-[#1E2F1E]">${item.name}</h3>
+        <p class="text-sm text-[#6B6560] mt-1">“${item.description}”</p>
+        <button onclick="addToCart('${item.id}')" class="mt-4 w-full bg-gradient-to-r from-[#C67B5C] to-[#B56A4A] text-white py-2.5 rounded-full text-sm font-bold hover:shadow-lg transition focus-ring">ADD TO MY SAFAR — ₹${item.price}</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderMenu(){
+  let list = menuData;
+  if(activeFilter==='favourites') list = menuData.filter(m=>m.isFavourite);
+  else if(activeFilter!=='all') list = menuData.filter(m=>m.category===activeFilter);
+  menuGrid.innerHTML = list.map(item=>cardHTML(item)).join('');
+  if(list.length===0){
+    menuGrid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-dashed border-[#E8D9C5] text-[#6B6560]">No items in this filter.</div>`;
+  }
+}
+
+// Cart logic
+function addToCart(id){
+  const item = menuData.find(m=>m.id===id);
+  const existing = cart.find(c=>c.id===id);
+  if(existing) existing.qty +=1;
+  else cart.push({id:item.id, name:item.name, price:item.price, qty:1, image:item.image});
+  updateCart();
+  showToast(`${item.name} added to My Safar`);
+  // subtle cart bounce
+  const btn = document.getElementById('cartBtn');
+  btn.classList.add('scale-105');
+  setTimeout(()=>btn.classList.remove('scale-105'),200);
+}
+
+function updateCart(){
+  const count = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('drawerCount').textContent = count;
+  const subtotal = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('subtotalEl').textContent = '₹'+subtotal;
+  document.getElementById('totalEl').textContent = '₹'+subtotal;
+
+  const wrap = document.getElementById('cartItems');
+  const empty = document.getElementById('emptyState');
+  const formWrap = document.getElementById('cartFormWrap');
+
+  if(cart.length===0){
+    wrap.innerHTML = '';
+    empty.classList.remove('hidden');
+    formWrap.classList.add('hidden');
+    wrap.classList.add('hidden');
+  } else {
+    empty.classList.add('hidden');
+    formWrap.classList.remove('hidden');
+    wrap.classList.remove('hidden');
+    wrap.innerHTML = cart.map(c=>`
+      <div class="bg-white rounded-2xl border border-[#E8D9C5] p-3 flex gap-3 items-center">
+        <img src="${c.image}" alt="${c.name}" class="w-14 h-14 rounded-xl object-cover border border-[#F0E6D8]">
+        <div class="flex-1 min-w-0">
+          <div class="font-semibold text-[#1E2F1E] text-sm leading-tight truncate">${c.name}</div>
+          <div class="text-xs text-[#6B6560]">₹${c.price} × ${c.qty} = <span class="font-bold text-[#1E2F1E]">₹${c.price*c.qty}</span></div>
+          <div class="flex items-center gap-2 mt-2">
+            <button onclick="changeQty('${c.id}',-1)" class="w-7 h-7 rounded-full bg-[#FDF8F0] border border-[#E8D9C5] flex items-center justify-center text-sm font-bold hover:bg-[#F5E6CC] focus-ring">−</button>
+            <span class="text-sm font-bold w-6 text-center">${c.qty}</span>
+            <button onclick="changeQty('${c.id}',1)" class="w-7 h-7 rounded-full bg-[#1E2F1E] text-white flex items-center justify-center text-sm font-bold hover:bg-black focus-ring">+</button>
+            <button onclick="removeItem('${c.id}')" class="ml-auto text-[11px] font-bold tracking-widest uppercase text-[#C67B5C] hover:text-red-600">Remove</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function changeQty(id,delta){
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(c=>c.id!==id);
+  updateCart();
+}
+function removeItem(id){
+  cart = cart.filter(c=>c.id!==id);
+  updateCart();
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.remove('hidden');
+  t.classList.add('flex');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>{t.classList.add('hidden');t.classList.remove('flex')},2200);
+}
+
+// Drawer
+const drawer = document.getElementById('cartDrawer');
+const overlay = document.getElementById('cartOverlay');
+function openDrawer(){drawer.classList.remove('hidden');document.body.style.overflow='hidden';}
+function closeDrawer(){drawer.classList.add('hidden');document.body.style.overflow='';}
+document.getElementById('cartBtn').addEventListener('click', openDrawer);
+document.getElementById('closeCart').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e=>{if(e.key==='Escape') closeDrawer()});
+document.getElementById('clearCartBtn').addEventListener('click', ()=>{cart=[];updateCart();showToast('Safar cleared');});
+
+// Mobile nav
+document.getElementById('menuBtn').addEventListener('click', ()=>{
+  document.getElementById('mobileNav').classList.toggle('hidden');
+});
+document.querySelectorAll('#mobileNav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('mobileNav').classList.add('hidden')));
+
+// Validation + WhatsApp
+function validateForm(){
+  let ok=true;
+  const name=document.getElementById('custName').value.trim();
+  const mobile=document.getElementById('custMobile').value.trim();
+  const errName=document.getElementById('errName');
+  const errMobile=document.getElementById('errMobile');
+  if(!name){errName.classList.remove('hidden');ok=false}else errName.classList.add('hidden');
+  if(!/^[6-9]\d{9}$/.test(mobile)){errMobile.classList.remove('hidden');ok=false}else errMobile.classList.add('hidden');
+  if(cart.length===0){showToast('Your Safar is empty');ok=false}
+  return ok;
+}
+document.getElementById('whatsappOrderBtn').addEventListener('click', ()=>{
+  if(!validateForm()) return;
+  const name=document.getElementById('custName').value.trim();
+  const mobile=document.getElementById('custMobile').value.trim();
+  const orderType=document.querySelector('input[name="orderType"]:checked').value;
+  const subtotal=cart.reduce((s,c)=>s+c.price*c.qty,0);
+  let lines = [];
+  lines.push(`*MUSAFIR CAFÉ ORDER*`);
+  lines.push(`-------------------------`);
+  lines.push(`Name: ${name}`);
+  lines.push(`Mobile: ${mobile}`);
+  lines.push(`Order Type: ${orderType}`);
+  lines.push(`Location: Gomti Nagar, Lucknow`);
+  lines.push(``);
+  lines.push(`*Items:*`);
+  cart.forEach((c,i)=>{
+    lines.push(`${i+1}. ${c.name} × ${c.qty} @ ₹${c.price} = ₹${c.price*c.qty}`);
+  });
+  lines.push(``);
+  lines.push(`Subtotal: ₹${subtotal}`);
+  lines.push(`*Total: ₹${subtotal}*`);
+  lines.push(``);
+  lines.push(`Payment: UPI + Cash Accepted`);
+  lines.push(`Thank you! Come slow, leave lighter. ♡`);
+  const msg = encodeURIComponent(lines.join('\n'));
+  const url = `https://wa.me/919648261916?text=${msg}`;
+  window.open(url,'_blank');
+  showToast('Opening WhatsApp…');
+});
+
+// Reveal on scroll
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting) e.target.classList.add('active')})
+},{threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Header shadow on scroll
+window.addEventListener('scroll',()=>{
+  const h=document.getElementById('header');
+  if(window.scrollY>10) h.classList.add('shadow-md');
+  else h.classList.remove('shadow-md');
+});
+
+// Init
+renderFilters();
+renderFavourites();
+renderMenu();
+updateCart();
+
+// Close drawer when clicking menu links (for order now)
+document.querySelectorAll('a[href="#menu"]').forEach(a=>a.addEventListener('click',()=>{/* keep cart */}));
+
+// Expose globally for inline handlers
+window.addToCart = addToCart;
+window.changeQty = changeQty;
+window.removeItem = removeItem;
+window.closeDrawer = closeDrawer;
+</script>
+</body>
+</html>
