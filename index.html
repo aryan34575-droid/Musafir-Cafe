@@ -650,15 +650,23 @@ const CONFIG = {
   supabaseAnonKey: (typeof window !== "undefined" && window.ENV && window.ENV.SUPABASE_ANON_KEY) || "",
 };
 
-/* Optional Supabase client (only initialized if env vars present) */
+/* Load public Supabase config from a same-origin Vercel function.
+   Only the Supabase URL + publishable/anon key are exposed; never a service-role key. */
 let supabaseClient = null;
-if (window.supabase && CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
-  try {
-    supabaseClient = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
-  } catch (e) {
-    console.warn("Supabase init failed:", e.message);
+const supabaseReady = (async()=>{
+  let url=CONFIG.supabaseUrl, key=CONFIG.supabaseAnonKey;
+  if(!url || !key){
+    try{
+      const response=await fetch("/api/config",{cache:"no-store"});
+      if(response.ok){const env=await response.json();url=env.SUPABASE_URL||url;key=env.SUPABASE_ANON_KEY||key;}
+    }catch(e){console.info("Musafir online ordering is in assisted mode until database setup is complete.");}
   }
-}
+  if(window.supabase && url && key){
+    try{supabaseClient=window.supabase.createClient(url,key);}
+    catch(e){console.warn("Supabase init failed:",e.message);}
+  }
+  return !!supabaseClient;
+})();
 
 /* ---------- MENU DATA: affordable core menu + Lucknow specials + bundles ---------- */
 const MENU = [
@@ -930,6 +938,7 @@ function buildWhatsAppMessage(cust){
 
 /* Try to save to Supabase if configured. Returns true on success or if not configured (skip). */
 async function saveOrderToSupabase(cust){
+  await supabaseReady;
   if(!supabaseClient) return {ok:true, skipped:true};
   try{
     const {data:orderData,error:orderErr}=await supabaseClient.from("orders").insert({
@@ -975,6 +984,7 @@ async function handleCheckoutSubmit(e){
 
 let musafirTrackTimer=null;
 async function trackMusafirOrder(){
+  await supabaseReady;
   const id=$("#trackOrderId").value.trim(),last4=$("#trackPhoneLast4").value.trim(),out=$("#trackStatus");
   if(!supabaseClient){out.textContent="Live tracking is not connected yet. The café database needs to be configured.";return;}
   if(!id||!/^[0-9]{4}$/.test(last4)){out.textContent="Enter the order ID and valid last four phone digits.";return;}
