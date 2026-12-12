@@ -171,6 +171,10 @@
         <a href="#home" class="nav-link">Home</a>
         <a href="#story" class="nav-link">Story</a>
         <a href="#menu" class="nav-link">Menu</a>
+    <a href="#offers" class="nav-link">Offers</a>
+    <a href="#track-order" class="nav-link">Track Order</a>
+        <a href="#offers" class="nav-link">Offers</a>
+        <a href="#track-order" class="nav-link">Track Order</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#work" class="nav-link">Work &amp; Study</a>
         <a href="#events" class="nav-link">Events</a>
@@ -260,6 +264,19 @@
         <img src="https://images.unsplash.com/photo-1517951609295-cf7f3a4ed5d0?auto=format&fit=crop&w=500&q=80" alt="Cane chair and plant beside a window in a café" class="rounded-sm w-full h-48 md:h-64 object-cover mt-6 lazy-img" loading="lazy">
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============ MUSAFIR OFFERS ============ -->
+<section id="offers" class="py-16 bg-[var(--paper)] grain">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-9"><span class="text-[.65rem] tracking-[.25em] uppercase text-[var(--gold)]">Little rewards for the road</span><h2 class="serif text-3xl md:text-4xl font-bold text-[var(--forest)] mt-2">Musafir Saver Offers</h2><p class="text-sm text-[var(--wood)] mt-2">Value-led combos first. One thoughtful treat when your table order grows.</p></div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <article class="offer-card p-5 rounded-sm"><p class="text-xs uppercase tracking-widest text-[var(--gold)]">For two</p><h3 class="serif text-2xl font-semibold text-[var(--forest)] mt-1">Chai & Bun Maska</h3><p class="text-sm text-[var(--wood)] mt-2">Two chai and buttery bun maska.</p><p class="serif text-2xl font-bold text-[var(--forest)] mt-4">₹99</p></article>
+      <article class="offer-card p-5 rounded-sm"><p class="text-xs uppercase tracking-widest text-[var(--gold)]">Study break</p><h3 class="serif text-2xl font-semibold text-[var(--forest)] mt-1">Coffee + Fries</h3><p class="text-sm text-[var(--wood)] mt-2">Cold coffee with masala fries.</p><p class="serif text-2xl font-bold text-[var(--forest)] mt-4">₹179</p></article>
+      <article class="offer-card p-5 rounded-sm"><p class="text-xs uppercase tracking-widest text-[var(--gold)]">A little celebration</p><h3 class="serif text-2xl font-semibold text-[var(--forest)] mt-1">Date Duo</h3><p class="text-sm text-[var(--wood)] mt-2">Two drinks, paneer toast and a dessert to share.</p><p class="serif text-2xl font-bold text-[var(--forest)] mt-4">₹329</p></article>
+    </div>
+    <p class="text-center text-xs text-[var(--wood)] mt-5">Dine-in treat: one complimentary masala chai on bills of ₹399 or more. One per bill, not combinable with other discounts, while available.</p>
   </div>
 </section>
 
@@ -643,7 +660,7 @@ if (window.supabase && CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
   }
 }
 
-/* ---------- MENU DATA (21 items, exact) ---------- */
+/* ---------- MENU DATA: affordable core menu + Lucknow specials + bundles ---------- */
 const MENU = [
   // CHAI
   { id:"c1", category:"Chai", name:"Adrak Chai", price:39, description:"Ginger tea, warm and familiar.", image:"https://images.unsplash.com/photo-1561279152-4d3b8e8e8e8e?auto=format&fit=crop&w=600&q=80", alt:"Steaming adrak ginger chai in a glass", isFavourite:false },
@@ -902,6 +919,7 @@ function buildWhatsAppMessage(cust){
     const sub = c.qty * c.price;
     lines.push(`• ${c.name} × ${c.qty} @ ${fmt(c.price)} = ${fmt(sub)}`);
   });
+  if(cartTotal()>=399 && cust.orderType==="Dine-in") lines.push("Musafir treat unlocked: 1 complimentary masala chai (one per bill, while available).");
   lines.push("---------------");
   lines.push(`Subtotal: ${fmt(cartTotal())}`);
   lines.push(`Total: ${fmt(cartTotal())}`);
