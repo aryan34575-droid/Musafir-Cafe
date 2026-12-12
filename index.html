@@ -586,6 +586,11 @@
         </div>
         <p class="err text-xs text-[var(--terracotta)] mt-1 hidden">Please choose an order type.</p>
       </div>
+      <div id="tableNumberWrap" class="hidden">
+        <label for="tableNumber" class="block text-xs font-medium text-[var(--forest)] mb-1 uppercase tracking-wide">Your table number</label>
+        <input id="tableNumber" name="tableNumber" type="text" maxlength="12" class="w-full px-4 py-2.5 border border-[rgba(107,79,58,.3)] bg-[var(--paper)] rounded-sm" placeholder="e.g. T04">
+        <p class="text-[.7rem] text-[var(--wood)] mt-1">Scanned a table QR? Your table number is filled in automatically.</p>
+      </div>
       <div id="orderSummary" class="bg-[var(--cream)] border border-[rgba(107,79,58,.2)] rounded-sm p-4 text-sm max-h-40 overflow-y-auto"></div>
       <div id="checkoutStatus" class="text-sm hidden"></div>
       <button type="submit" id="placeOrder" class="btn-primary w-full justify-center bg-[#25D366] border-[#25D366] hover:bg-[#1da851]">
@@ -858,12 +863,14 @@ function validateCheckout(){
   const name = $("#custName").value.trim();
   const mobile = $("#custMobile").value.trim();
   const orderType = document.querySelector('input[name="orderType"]:checked');
+  const tableNumber = $("#tableNumber").value.trim();
   // reset
   $$("#checkoutForm .err").forEach(e=>e.classList.add("hidden"));
   if(name.length < 2){ $("#custName").nextElementSibling.classList.remove("hidden"); ok=false; }
   if(!/^[0-9]{10}$/.test(mobile)){ $("#custMobile").nextElementSibling.classList.remove("hidden"); ok=false; }
   if(!orderType){ document.querySelector('input[name="orderType"]').parentElement.parentElement.nextElementSibling.classList.remove("hidden"); ok=false; }
-  return ok ? {name, mobile, orderType:orderType.value} : null;
+  if(orderType && orderType.value==="Dine-in" && !tableNumber){ $("#tableNumber").classList.add("border-red-500"); ok=false; } else { $("#tableNumber").classList.remove("border-red-500"); }
+  return ok ? {name, mobile, orderType:orderType.value, tableNumber:orderType.value==="Dine-in"?tableNumber:""} : null;
 }
 
 /* Build the WhatsApp message exactly as required */
@@ -874,6 +881,7 @@ function buildWhatsAppMessage(cust){
   lines.push(`Name: ${cust.name}`);
   lines.push(`Mobile: ${cust.mobile}`);
   lines.push(`Order Type: ${cust.orderType}`);
+  if(cust.tableNumber) lines.push(`Table: ${cust.tableNumber}`);
   lines.push("");
   lines.push("---- Items ----");
   cart.forEach(c=>{
@@ -890,82 +898,65 @@ function buildWhatsAppMessage(cust){
 
 /* Try to save to Supabase if configured. Returns true on success or if not configured (skip). */
 async function saveOrderToSupabase(cust){
-  if(!supabaseClient){
-    // Not configured — return true so WhatsApp still proceeds (per spec: keep architecture ready, don't fake).
-    return { ok:true, skipped:true };
-  }
-  try {
-    // 1. customer
-    const { data:custData, error:custErr } = await supabaseClient.from("customers").upsert(
-      { mobile: cust.mobile, name: cust.name },
-      { onConflict:"mobile" }
-    ).select().single();
-    if(custErr) throw custErr;
-    const customerId = custData.id;
-    // 2. order
-    const { data:orderData, error:orderErr } = await supabaseClient.from("orders").insert({
-      customer_id: customerId,
-      customer_name: cust.name,
-      customer_mobile: cust.mobile,
-      order_type: cust.orderType,
-      subtotal: cartTotal(),
-      total: cartTotal(),
-      status: "new"
+  if(!supabaseClient) return {ok:true, skipped:true};
+  try{
+    const {data:orderData,error:orderErr}=await supabaseClient.from("orders").insert({
+      customer_name:cust.name, customer_mobile:cust.mobile, order_type:cust.orderType,
+      table_number:cust.tableNumber || null, subtotal:cartTotal(), total:cartTotal(), status:"new"
     }).select().single();
     if(orderErr) throw orderErr;
-    // 3. order_items
-    const items = cart.map(c=>({
-      order_id: orderData.id,
-      menu_item_id: c.id,
-      item_name: c.name,
-      quantity: c.qty,
-      unit_price: c.price,
-      subtotal: c.qty*c.price
-    }));
-    const { error:itemsErr } = await supabaseClient.from("order_items").insert(items);
+    const items=cart.map(c=>({order_id:orderData.id,menu_item_id:c.id,item_name:c.name,quantity:c.qty,unit_price:c.price,subtotal:c.qty*c.price}));
+    const {error:itemsErr}=await supabaseClient.from("order_items").insert(items);
     if(itemsErr) throw itemsErr;
-    return { ok:true, orderId: orderData.id };
-  } catch(e){
-    return { ok:false, error: e.message };
-  }
+    return {ok:true,orderId:orderData.id};
+  }catch(e){return {ok:false,error:e.message};}
 }
 
 async function handleCheckoutSubmit(e){
   e.preventDefault();
-  const cust = validateCheckout();
-  if(!cust) return;
-  const btn = $("#placeOrder");
-  const status = $("#checkoutStatus");
-  btn.disabled = true;
-  btn.textContent = "Placing order...";
-  status.classList.remove("hidden");
-  status.className = "text-sm text-[var(--wood)]";
-  status.textContent = "Saving your order...";
-
-  const result = await saveOrderToSupabase(cust);
+  const cust=validateCheckout(); if(!cust) return;
+  const btn=$("#placeOrder"),status=$("#checkoutStatus");
+  btn.disabled=true; btn.textContent="Placing your order…";
+  status.classList.remove("hidden"); status.className="text-sm text-[var(--wood)]";
+  status.textContent="Confirming your order…";
+  const result=await saveOrderToSupabase(cust);
   if(!result.ok){
-    status.className = "text-sm text-[var(--terracotta)] font-medium";
-    status.textContent = "We couldn't save your order right now. Please try again or place it directly on WhatsApp.";
-    btn.disabled = false;
-    btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg> Retry / Send on WhatsApp`;
-    return;
+    status.className="text-sm text-[var(--terracotta)] font-medium";
+    status.textContent="The order could not be saved to the café system. Please retry or send it directly on WhatsApp.";
+    btn.disabled=false; btn.textContent="Retry / Send on WhatsApp"; return;
   }
+  const lines=[decodeURIComponent(buildWhatsAppMessage(cust))];
+  if(result.orderId) lines.push("Order ID: "+result.orderId);
+  window.open("https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(lines.join("\n\n")),"_blank","noopener");
+  if(result.orderId){
+    $("#trackOrderId").value=result.orderId;
+    $("#trackPhoneLast4").value=cust.mobile.slice(-4);
+    $("#trackStatus").textContent="Order saved. Checking the latest kitchen status…";
+    trackMusafirOrder();
+  }else{
+    $("#trackStatus").textContent="This order is being sent through WhatsApp. Live tracking becomes available once the café database is connected.";
+  }
+  cart=[]; persist(); updateCartUI(); renderMenu(); closeCheckout(); closeDrawer();
+  btn.disabled=false; btn.textContent="Place Order on WhatsApp";
+  if(result.orderId) document.querySelector("#track-order").scrollIntoView({behavior:"smooth"});
+}
 
-  // Build & open WhatsApp
-  const msg = buildWhatsAppMessage(cust);
-  const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
-  status.textContent = "Opening WhatsApp...";
-  window.open(url, "_blank");
-
-  // Clear cart after successful order
-  cart = [];
-  persist();
-  updateCartUI();
-  renderMenu();
-  closeCheckout();
-  closeDrawer();
-  btn.disabled = false;
-  btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg> Place Order on WhatsApp`;
+let musafirTrackTimer=null;
+async function trackMusafirOrder(){
+  const id=$("#trackOrderId").value.trim(),last4=$("#trackPhoneLast4").value.trim(),out=$("#trackStatus");
+  if(!supabaseClient){out.textContent="Live tracking is not connected yet. The café database needs to be configured.";return;}
+  if(!id||!/^[0-9]{4}$/.test(last4)){out.textContent="Enter the order ID and valid last four phone digits.";return;}
+  const labels={new:"Order received",confirmed:"Confirmed by café",preparing:"Being prepared",ready:"Ready to serve",completed:"Served / completed",cancelled:"Cancelled"};
+  const refresh=async()=>{
+    const {data,error}=await supabaseClient.rpc("track_musafir_order",{p_order_id:id,p_mobile_last4:last4});
+    if(error){out.textContent="We couldn't verify this order. Check the ID and phone digits, or ask the café team.";return;}
+    const row=Array.isArray(data)?data[0]:data;
+    if(!row){out.textContent="No matching order found. Check your order ID and phone digits.";return;}
+    out.textContent=(labels[row.status]||row.status)+(row.table_number?" · Table "+row.table_number:" · Café order");
+  };
+  await refresh();
+  if(musafirTrackTimer) clearInterval(musafirTrackTimer);
+  musafirTrackTimer=setInterval(refresh,12000);
 }
 
 /* ---------- SCROLL REVEAL ---------- */
