@@ -2,11 +2,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MUSAFIR CAFÉ Lucknow | Chai • Coffee • Comfort • Conversations</title>
-<meta name="description" content="MUSAFIR CAFÉ in Gomti Nagar, Lucknow — a cozy Indian café for chai, coffee, comfort food, conversations, work and community.">
+<title>MUSAFIR CAFÉ Lucknow | Cozy Nawabi Café • Chai • Coffee • Stories</title>
+<meta name="description" content="MUSAFIR CAFÉ, Gomti Nagar Lucknow — a cozy, budget-friendly café for Awadhi-inspired bites, chai, coffee, date nights and slow conversations.">
 <meta name="keywords" content="café in Gomti Nagar, café in Lucknow, cozy café Lucknow, coffee shop Gomti Nagar, chai café Lucknow, study café Lucknow, work café Lucknow">
-<meta property="og:title" content="MUSAFIR CAFÉ Lucknow | Chai • Coffee • Comfort • Conversations">
-<meta property="og:description" content="A cozy Indian café for chai, coffee, comfort food, conversations, work and community in Gomti Nagar, Lucknow.">
+<meta property="og:title" content="MUSAFIR CAFÉ Lucknow | Cozy Nawabi Café • Chai • Coffee • Stories">
+<meta property="og:description" content="A cozy, budget-friendly café in Gomti Nagar, Lucknow for Awadhi-inspired bites, chai, coffee and memorable moments.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2d3a2e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,6 +144,9 @@
   }
   input:focus, textarea:focus, select:focus, button:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
   .lazy-img{ background:linear-gradient(135deg,#e8dcc4,#d8c8a8); }
+  .safar-banner{background:linear-gradient(110deg,#243329,#46523d 60%,#6b4f3a);color:#f5efe1;border:1px solid rgba(184,137,58,.45)}
+  .offer-card{background:linear-gradient(145deg,#fffaf0,#eee2cb);border:1px solid rgba(184,137,58,.38)}
+  .qr-pill{background:rgba(184,137,58,.14);border:1px solid rgba(184,137,58,.45);color:var(--forest)}
   /* Mobile menu */
   .mobile-menu{ transition:transform .35s ease; }
   .mobile-menu.closed{ transform:translateX(100%); }
@@ -168,6 +171,10 @@
         <a href="#home" class="nav-link">Home</a>
         <a href="#story" class="nav-link">Story</a>
         <a href="#menu" class="nav-link">Menu</a>
+    <a href="#offers" class="nav-link">Offers</a>
+    <a href="#track-order" class="nav-link">Track Order</a>
+        <a href="#offers" class="nav-link">Offers</a>
+        <a href="#track-order" class="nav-link">Track Order</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#work" class="nav-link">Work &amp; Study</a>
         <a href="#events" class="nav-link">Events</a>
@@ -260,6 +267,33 @@
   </div>
 </section>
 
+<!-- ============ MUSAFIR OFFERS ============ -->
+<section id="offers" class="py-16 bg-[var(--paper)] grain">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-9"><span class="text-[.65rem] tracking-[.25em] uppercase text-[var(--gold)]">Little rewards for the road</span><h2 class="serif text-3xl md:text-4xl font-bold text-[var(--forest)] mt-2">Musafir Saver Offers</h2><p class="text-sm text-[var(--wood)] mt-2">Value-led combos first. One thoughtful treat when your table order grows.</p></div>
+    <div class="grid md:grid-cols-3 gap-4">
+      <article class="offer-card p-5 rounded-sm"><p class="text-xs uppercase tracking-widest text-[var(--gold)]">For two</p><h3 class="serif text-2xl font-semibold text-[var(--forest)] mt-1">Chai & Bun Maska</h3><p class="text-sm text-[var(--wood)] mt-2">Two chai and buttery bun maska.</p><p class="serif text-2xl font-bold text-[var(--forest)] mt-4">₹119</p></article>
+      <article class="offer-card p-5 rounded-sm"><p class="text-xs uppercase tracking-widest text-[var(--gold)]">Study break</p><h3 class="serif text-2xl font-semibold text-[var(--forest)] mt-1">Coffee + Fries</h3><p class="text-sm text-[var(--wood)] mt-2">Cold coffee with masala fries.</p><p class="serif text-2xl font-bold text-[var(--forest)] mt-4">₹199</p></article>
+      <article class="offer-card p-5 rounded-sm"><p class="text-xs uppercase tracking-widest text-[var(--gold)]">A little celebration</p><h3 class="serif text-2xl font-semibold text-[var(--forest)] mt-1">Date Duo</h3><p class="text-sm text-[var(--wood)] mt-2">Two drinks, paneer toast and a dessert to share.</p><p class="serif text-2xl font-bold text-[var(--forest)] mt-4">₹399</p></article>
+    </div>
+    <p class="text-center text-xs text-[var(--wood)] mt-5">Dine-in treat: one complimentary masala chai on bills of ₹499 or more. One per bill, not combinable with other discounts, while available.</p>
+  </div>
+</section>
+
+<!-- ============ ORDER TRACKING ============ -->
+<section id="track-order" class="py-16 md:py-20 bg-[var(--cream)] grain">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="offer-card rounded-sm p-6 md:p-9 grid md:grid-cols-[1.1fr_.9fr] gap-8 items-center reveal">
+      <div><span class="text-[.65rem] tracking-[.25em] uppercase text-[var(--gold)]">Your order, your pace</span><h2 class="serif text-3xl md:text-4xl font-bold text-[var(--forest)] mt-2 mb-3">Follow your little food journey.</h2><p class="text-sm text-[var(--ink)]/75 leading-relaxed">For orders placed through the connected café ordering system, enter your order ID and the last four digits of your phone number to see the latest kitchen status.</p><div class="flex flex-wrap gap-2 mt-5"><span class="qr-pill rounded-full px-3 py-1 text-xs">Received</span><span class="qr-pill rounded-full px-3 py-1 text-xs">Preparing</span><span class="qr-pill rounded-full px-3 py-1 text-xs">Ready to serve</span></div></div>
+      <form id="trackOrderForm" class="bg-white/75 p-5 rounded-sm border border-[rgba(107,79,58,.18)] space-y-3">
+        <label class="block text-xs font-semibold uppercase tracking-wide text-[var(--forest)]" for="trackOrderId">Order ID</label><input id="trackOrderId" class="w-full border border-[rgba(107,79,58,.25)] bg-white px-3 py-2.5 rounded-sm" placeholder="Paste your order ID" required>
+        <label class="block text-xs font-semibold uppercase tracking-wide text-[var(--forest)]" for="trackPhoneLast4">Last 4 digits of mobile</label><input id="trackPhoneLast4" class="w-full border border-[rgba(107,79,58,.25)] bg-white px-3 py-2.5 rounded-sm" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" required>
+        <button class="btn-primary w-full justify-center" type="submit">Track my order</button><p id="trackStatus" class="text-xs text-[var(--wood)]" aria-live="polite">Live tracking becomes available after the café database is connected.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ============ EXPERIENCE ============ -->
 <section id="experience" class="py-20 md:py-28 bg-[var(--forest)] text-[var(--cream)] grain">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -332,6 +366,10 @@
       <div class="section-divider"></div>
     </div>
 
+    <div class="safar-banner rounded-sm p-5 md:p-6 mb-8 reveal flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div><p class="text-[.65rem] uppercase tracking-[.25em] text-[#d7b46e] mb-1">The Musafir way</p><h3 class="serif text-2xl md:text-3xl">Good food. Gentle prices. Longer conversations.</h3><p class="text-sm text-[#f5efe1]/75 mt-1">Chai starts at ₹39 · shareable combos from ₹119</p></div>
+      <span id="tableQrBadge" class="qr-pill rounded-full px-4 py-2 text-xs font-semibold self-start md:self-center">Scan • Browse • Order</span>
+    </div>
     <!-- Microcopy banners -->
     <div class="flex flex-wrap justify-center gap-3 mb-8 text-center reveal">
       <span class="hand text-xl text-[var(--terracotta)]">"Chai, because therapy is expensive."</span>
@@ -351,6 +389,8 @@
       <button class="pill" data-filter="Bhukkad Corner" role="tab" aria-selected="false">Bhukkad Corner</button>
       <button class="pill" data-filter="Cold" role="tab" aria-selected="false">Cold</button>
       <button class="pill" data-filter="Dessert" role="tab" aria-selected="false">Dessert</button>
+      <button class="pill" data-filter="Lucknow Specials" role="tab" aria-selected="false">Lucknow Specials</button>
+      <button class="pill" data-filter="Combos" role="tab" aria-selected="false">Combos</button>
       <button class="pill" data-filter="Musafir Favourites" role="tab" aria-selected="false">Musafir Favourites</button>
     </div>
 
@@ -577,6 +617,11 @@
         </div>
         <p class="err text-xs text-[var(--terracotta)] mt-1 hidden">Please choose an order type.</p>
       </div>
+      <div id="tableNumberWrap" class="hidden">
+        <label for="tableNumber" class="block text-xs font-medium text-[var(--forest)] mb-1 uppercase tracking-wide">Your table number</label>
+        <input id="tableNumber" name="tableNumber" type="text" maxlength="12" class="w-full px-4 py-2.5 border border-[rgba(107,79,58,.3)] bg-[var(--paper)] rounded-sm" placeholder="e.g. T04">
+        <p class="text-[.7rem] text-[var(--wood)] mt-1">Scanned a table QR? Your table number is filled in automatically.</p>
+      </div>
       <div id="orderSummary" class="bg-[var(--cream)] border border-[rgba(107,79,58,.2)] rounded-sm p-4 text-sm max-h-40 overflow-y-auto"></div>
       <div id="checkoutStatus" class="text-sm hidden"></div>
       <button type="submit" id="placeOrder" class="btn-primary w-full justify-center bg-[#25D366] border-[#25D366] hover:bg-[#1da851]">
@@ -605,44 +650,60 @@ const CONFIG = {
   supabaseAnonKey: (typeof window !== "undefined" && window.ENV && window.ENV.SUPABASE_ANON_KEY) || "",
 };
 
-/* Optional Supabase client (only initialized if env vars present) */
+/* Load public Supabase config from a same-origin Vercel function.
+   Only the Supabase URL + publishable/anon key are exposed; never a service-role key. */
 let supabaseClient = null;
-if (window.supabase && CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
-  try {
-    supabaseClient = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
-  } catch (e) {
-    console.warn("Supabase init failed:", e.message);
+const supabaseReady = (async()=>{
+  let url=CONFIG.supabaseUrl, key=CONFIG.supabaseAnonKey;
+  if(!url || !key){
+    try{
+      const response=await fetch("/api/config",{cache:"no-store"});
+      if(response.ok){const env=await response.json();url=env.SUPABASE_URL||url;key=env.SUPABASE_ANON_KEY||key;}
+    }catch(e){console.info("Musafir online ordering is in assisted mode until database setup is complete.");}
   }
-}
+  if(window.supabase && url && key){
+    try{supabaseClient=window.supabase.createClient(url,key);}
+    catch(e){console.warn("Supabase init failed:",e.message);}
+  }
+  return !!supabaseClient;
+})();
 
-/* ---------- MENU DATA (21 items, exact) ---------- */
+/* ---------- MENU DATA: affordable core menu + Lucknow specials + bundles ---------- */
 const MENU = [
   // CHAI
-  { id:"c1", category:"Chai", name:"Adrak Chai", price:60, description:"Ginger tea, warm and familiar.", image:"https://images.unsplash.com/photo-1561279152-4d3b8e8e8e8e?auto=format&fit=crop&w=600&q=80", alt:"Steaming adrak ginger chai in a glass", isFavourite:false },
-  { id:"c2", category:"Chai", name:"Masala Chai", price:70, description:"Our everyday little escape.", image:"https://images.unsplash.com/photo-1576092718187-78ee5da8f8c0?auto=format&fit=crop&w=600&q=80", alt:"Masala chai with cinnamon and cardamom spices", isFavourite:false },
-  { id:"c3", category:"Chai", name:"Elaichi Chai", price:70, description:"Cardamom, comfort, conversation.", image:"https://images.unsplash.com/photo-1597318186-3c8c8f1c7a8e?auto=format&fit=crop&w=600&q=80", alt:"Creamy elaichi cardamom chai with pods", isFavourite:false },
-  { id:"c4", category:"Chai", name:"Musafir Chai Pot", price:180, description:"2 cups + little munchies.", image:"https://images.unsplash.com/photo-1556659777-d3dbb2c4e8b4?auto=format&fit=crop&w=600&q=80", alt:"Chai pot with two cups and munchies", isFavourite:true },
+  { id:"c1", category:"Chai", name:"Adrak Chai", price:39, description:"Ginger tea, warm and familiar.", image:"https://images.unsplash.com/photo-1561279152-4d3b8e8e8e8e?auto=format&fit=crop&w=600&q=80", alt:"Steaming adrak ginger chai in a glass", isFavourite:false },
+  { id:"c2", category:"Chai", name:"Masala Chai", price:49, description:"Our everyday little escape.", image:"https://images.unsplash.com/photo-1576092718187-78ee5da8f8c0?auto=format&fit=crop&w=600&q=80", alt:"Masala chai with cinnamon and cardamom spices", isFavourite:false },
+  { id:"c3", category:"Chai", name:"Elaichi Chai", price:49, description:"Cardamom, comfort, conversation.", image:"https://images.unsplash.com/photo-1597318186-3c8c8f1c7a8e?auto=format&fit=crop&w=600&q=80", alt:"Creamy elaichi cardamom chai with pods", isFavourite:false },
+  { id:"c4", category:"Chai", name:"Musafir Chai Pot", price:129, description:"2 cups + little munchies.", image:"https://images.unsplash.com/photo-1556659777-d3dbb2c4e8b4?auto=format&fit=crop&w=600&q=80", alt:"Chai pot with two cups and munchies", isFavourite:true },
   // COFFEE
-  { id:"f1", category:"Coffee", name:"Americano", price:110, description:"Simple. Strong. No drama.", image:"https://images.unsplash.com/photo-1517701550927-30cf4a1dafa2?auto=format&fit=crop&w=600&q=80", alt:"Black Americano coffee in a ceramic cup", isFavourite:false },
-  { id:"f2", category:"Coffee", name:"Cappuccino", price:140, description:"Creamy coffee for slow moments.", image:"https://images.unsplash.com/photo-1572442388796-11668a67e159?auto=format&fit=crop&w=600&q=80", alt:"Cappuccino with creamy foam art", isFavourite:false },
-  { id:"f3", category:"Coffee", name:"Café Latte", price:150, description:"Smooth, mellow and cozy.", image:"https://images.unsplash.com/photo-1461011751399-0031b7ad6c7e?auto=format&fit=crop&w=600&q=80", alt:"Smooth café latte in a glass", isFavourite:false },
-  { id:"f4", category:"Coffee", name:"Cold Coffee", price:160, description:"Chilled, creamy, gone too soon.", image:"https://images.unsplash.com/photo-1461028771843-73f5622a3c1c?auto=format&fit=crop&w=600&q=80", alt:"Chilled creamy cold coffee in a tall glass", isFavourite:false },
-  { id:"f5", category:"Coffee", name:"Musafir Special", price:180, description:"Our signature coffee.", image:"https://images.unsplash.com/photo-1495474472287-4d71f6db0c1a?auto=format&fit=crop&w=600&q=80", alt:"Signature Musafir special coffee", isFavourite:true },
+  { id:"f1", category:"Coffee", name:"Americano", price:89, description:"Simple. Strong. No drama.", image:"https://images.unsplash.com/photo-1517701550927-30cf4a1dafa2?auto=format&fit=crop&w=600&q=80", alt:"Black Americano coffee in a ceramic cup", isFavourite:false },
+  { id:"f2", category:"Coffee", name:"Cappuccino", price:119, description:"Creamy coffee for slow moments.", image:"https://images.unsplash.com/photo-1572442388796-11668a67e159?auto=format&fit=crop&w=600&q=80", alt:"Cappuccino with creamy foam art", isFavourite:false },
+  { id:"f3", category:"Coffee", name:"Café Latte", price:129, description:"Smooth, mellow and cozy.", image:"https://images.unsplash.com/photo-1461011751399-0031b7ad6c7e?auto=format&fit=crop&w=600&q=80", alt:"Smooth café latte in a glass", isFavourite:false },
+  { id:"f4", category:"Coffee", name:"Cold Coffee", price:139, description:"Chilled, creamy, gone too soon.", image:"https://images.unsplash.com/photo-1461028771843-73f5622a3c1c?auto=format&fit=crop&w=600&q=80", alt:"Chilled creamy cold coffee in a tall glass", isFavourite:false },
+  { id:"f5", category:"Coffee", name:"Musafir Special", price:149, description:"Our signature coffee.", image:"https://images.unsplash.com/photo-1495474472287-4d71f6db0c1a?auto=format&fit=crop&w=600&q=80", alt:"Signature Musafir special coffee", isFavourite:true },
   // BHUKKAD CORNER
-  { id:"b1", category:"Bhukkad Corner", name:"Aloo Paratha & Dahi", price:130, description:"Classic comfort, café style.", image:"https://images.unsplash.com/photo-1631293087252-3edc8b4b4a9c?auto=format&fit=crop&w=600&q=80", alt:"Golden aloo paratha served with dahi", isFavourite:false },
-  { id:"b2", category:"Bhukkad Corner", name:"Paneer Paratha & Dahi", price:160, description:"Stuffed, filling, happy.", image:"https://images.unsplash.com/photo-1601051658241-3eba8f9c8e6e?auto=format&fit=crop&w=600&q=80", alt:"Paneer paratha with curd", isFavourite:false },
-  { id:"b3", category:"Bhukkad Corner", name:"Bombay Masala Toast", price:150, description:"Crispy, spicy, nostalgic.", image:"https://images.unsplash.com/photo-1528740581666-f9319b8c4b3f?auto=format&fit=crop&w=600&q=80", alt:"Crispy Bombay masala toast sandwich", isFavourite:false },
-  { id:"b4", category:"Bhukkad Corner", name:"Paneer Tikka Sandwich", price:180, description:"A proper little hunger fix.", image:"https://images.unsplash.com/photo-1528735602780-01cf623d5dcb?auto=format&fit=crop&w=600&q=80", alt:"Grilled paneer tikka sandwich", isFavourite:false },
-  { id:"b5", category:"Bhukkad Corner", name:"Musafir Maggi", price:160, description:"Late-night traveller energy.", image:"https://images.unsplash.com/photo-1612929635217-2d2e8c8b8c8c?auto=format&fit=crop&w=600&q=80", alt:"Cozy masala Maggi in a bowl", isFavourite:true },
-  { id:"b6", category:"Bhukkad Corner", name:"Masala Fries", price:110, description:"Crispy with a little kick.", image:"https://images.unsplash.com/photo-1576107192625-0a4e5b4e5c1e?auto=format&fit=crop&w=600&q=80", alt:"Crispy Indian masala fries", isFavourite:false },
+  { id:"b1", category:"Bhukkad Corner", name:"Aloo Paratha & Dahi", price:99, description:"Classic comfort, café style.", image:"https://images.unsplash.com/photo-1631293087252-3edc8b4b4a9c?auto=format&fit=crop&w=600&q=80", alt:"Golden aloo paratha served with dahi", isFavourite:false },
+  { id:"b2", category:"Bhukkad Corner", name:"Paneer Paratha & Dahi", price:129, description:"Stuffed, filling, happy.", image:"https://images.unsplash.com/photo-1601051658241-3eba8f9c8e6e?auto=format&fit=crop&w=600&q=80", alt:"Paneer paratha with curd", isFavourite:false },
+  { id:"b3", category:"Bhukkad Corner", name:"Bombay Masala Toast", price:119, description:"Crispy, spicy, nostalgic.", image:"https://images.unsplash.com/photo-1528740581666-f9319b8c4b3f?auto=format&fit=crop&w=600&q=80", alt:"Crispy Bombay masala toast sandwich", isFavourite:false },
+  { id:"b4", category:"Bhukkad Corner", name:"Paneer Tikka Sandwich", price:149, description:"A proper little hunger fix.", image:"https://images.unsplash.com/photo-1528735602780-01cf623d5dcb?auto=format&fit=crop&w=600&q=80", alt:"Grilled paneer tikka sandwich", isFavourite:false },
+  { id:"b5", category:"Bhukkad Corner", name:"Musafir Maggi", price:99, description:"Late-night traveller energy.", image:"https://images.unsplash.com/photo-1612929635217-2d2e8c8b8c8c?auto=format&fit=crop&w=600&q=80", alt:"Cozy masala Maggi in a bowl", isFavourite:true },
+  { id:"b6", category:"Bhukkad Corner", name:"Masala Fries", price:89, description:"Crispy with a little kick.", image:"https://images.unsplash.com/photo-1576107192625-0a4e5b4e5c1e?auto=format&fit=crop&w=600&q=80", alt:"Crispy Indian masala fries", isFavourite:false },
   // COLD
-  { id:"d1", category:"Cold", name:"Nimbu Pani", price:80, description:"Freshness in a glass.", image:"https://images.unsplash.com/photo-1499642369900-2d3f29b3e3a3?auto=format&fit=crop&w=600&q=80", alt:"Fresh nimbu pani lemonade with lemon slice", isFavourite:false },
-  { id:"d2", category:"Cold", name:"Masala Chaas", price:90, description:"Cool, salty, refreshing.", image:"https://images.unsplash.com/photo-1626202334880-fb1f8b5f5c8e?auto=format&fit=crop&w=600&q=80", alt:"Chilled spiced masala chaas buttermilk", isFavourite:false },
-  { id:"d3", category:"Cold", name:"Aam Panna", price:100, description:"Summer in a glass.", image:"https://images.unsplash.com/photo-1604496315767-9b3c4c4c4c4c?auto=format&fit=crop&w=600&q=80", alt:"Chilled green aam panna raw mango drink", isFavourite:false },
-  { id:"d4", category:"Cold", name:"Sweet Lassi", price:120, description:"Thick, sweet, comforting.", image:"https://images.unsplash.com/photo-1626202334880-fb1f8b5f5c8e?auto=format&fit=crop&w=600&q=80", alt:"Thick creamy sweet lassi in a glass", isFavourite:false },
+  { id:"d1", category:"Cold", name:"Nimbu Pani", price:49, description:"Freshness in a glass.", image:"https://images.unsplash.com/photo-1499642369900-2d3f29b3e3a3?auto=format&fit=crop&w=600&q=80", alt:"Fresh nimbu pani lemonade with lemon slice", isFavourite:false },
+  { id:"d2", category:"Cold", name:"Masala Chaas", price:59, description:"Cool, salty, refreshing.", image:"https://images.unsplash.com/photo-1626202334880-fb1f8b5f5c8e?auto=format&fit=crop&w=600&q=80", alt:"Chilled spiced masala chaas buttermilk", isFavourite:false },
+  { id:"d3", category:"Cold", name:"Aam Panna", price:69, description:"Summer in a glass.", image:"https://images.unsplash.com/photo-1604496315767-9b3c4c4c4c4c?auto=format&fit=crop&w=600&q=80", alt:"Chilled green aam panna raw mango drink", isFavourite:false },
+  { id:"d4", category:"Cold", name:"Sweet Lassi", price:89, description:"Thick, sweet, comforting.", image:"https://images.unsplash.com/photo-1626202334880-fb1f8b5f5c8e?auto=format&fit=crop&w=600&q=80", alt:"Thick creamy sweet lassi in a glass", isFavourite:false },
   // DESSERT
-  { id:"e1", category:"Dessert", name:"Brownie & Ice Cream", price:160, description:"Because diet starts tomorrow.", image:"https://images.unsplash.com/photo-1606313562238-2f1b0c8b1e8e?auto=format&fit=crop&w=600&q=80", alt:"Warm brownie with vanilla ice cream", isFavourite:false },
-  { id:"e2", category:"Dessert", name:"Musafir Shahi Tukda", price:160, description:"A sweet little detour.", image:"https://images.unsplash.com/photo-1604496315767-9b3c4c4c4c4c?auto=format&fit=crop&w=600&q=80", alt:"Elegant shahi tukda with cream and nuts", isFavourite:true },
+  { id:"e1", category:"Dessert", name:"Brownie & Ice Cream", price:119, description:"Because diet starts tomorrow.", image:"https://images.unsplash.com/photo-1606313562238-2f1b0c8b1e8e?auto=format&fit=crop&w=600&q=80", alt:"Warm brownie with vanilla ice cream", isFavourite:false },
+  { id:"e2", category:"Dessert", name:"Musafir Shahi Tukda", price:109, description:"A sweet little detour with creamy rabri-style topping.", image:"https://images.unsplash.com/photo-1604496315767-9b3c4c4c4c4c?auto=format&fit=crop&w=600&q=80", alt:"Elegant shahi tukda with cream and nuts", isFavourite:true },
+  { id:"l1", category:"Lucknow Specials", name:"Lucknowi Bun Maska", price:59, description:"Soft bun, buttery maska and a little nostalgia.", image:"https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80", alt:"Buttery bun maska served with chai", isFavourite:true },
+  { id:"l2", category:"Lucknow Specials", name:"Tawa Paneer Toast", price:139, description:"Spiced paneer, crisp toast and fresh chutney.", image:"https://images.unsplash.com/photo-1528735602780-01cf623d5dcb?auto=format&fit=crop&w=600&q=80", alt:"Grilled paneer toast sandwich", isFavourite:false },
+  { id:"l3", category:"Lucknow Specials", name:"Masala Corn Chaat", price:79, description:"Sweet corn tossed with lime, masala and coriander.", image:"https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=600&q=80", alt:"Indian masala corn chaat cup", isFavourite:false },
+  { id:"l4", category:"Lucknow Specials", name:"Dahi Papdi Chaat Cup", price:99, description:"Tangy, crunchy Lucknow-inspired snack cup.", image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80", alt:"Indian dahi papdi chaat", isFavourite:false },
+  { id:"x1", category:"Combos", name:"Chai & Bun Maska Duo", price:119, description:"Two cutting chai and one buttery bun maska.", image:"https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80", alt:"Chai and bun maska café combo", isFavourite:true },
+  { id:"x2", category:"Combos", name:"Study Break Combo", price:199, description:"Cold coffee with masala fries — made for a quick reset.", image:"https://images.unsplash.com/photo-1461028771843-73f5622a3c1c?auto=format&fit=crop&w=600&q=80", alt:"Cold coffee and fries combo", isFavourite:false },
+  { id:"x3", category:"Combos", name:"Musafir Date Duo", price:399, description:"Two signature drinks, one paneer toast and a dessert to share.", image:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80", alt:"Cozy café table set for two", isFavourite:true },
+  { id:"x4", category:"Combos", name:"Awadhi Snack Trail", price:219, description:"Dahi papdi chaat, masala corn and two chai.", image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80", alt:"Indian snack platter with chaat", isFavourite:false },
 ];
 
 /* Image fallback so no broken images ever appear */
@@ -841,12 +902,14 @@ function validateCheckout(){
   const name = $("#custName").value.trim();
   const mobile = $("#custMobile").value.trim();
   const orderType = document.querySelector('input[name="orderType"]:checked');
+  const tableNumber = $("#tableNumber").value.trim();
   // reset
   $$("#checkoutForm .err").forEach(e=>e.classList.add("hidden"));
   if(name.length < 2){ $("#custName").nextElementSibling.classList.remove("hidden"); ok=false; }
   if(!/^[0-9]{10}$/.test(mobile)){ $("#custMobile").nextElementSibling.classList.remove("hidden"); ok=false; }
   if(!orderType){ document.querySelector('input[name="orderType"]').parentElement.parentElement.nextElementSibling.classList.remove("hidden"); ok=false; }
-  return ok ? {name, mobile, orderType:orderType.value} : null;
+  if(orderType && orderType.value==="Dine-in" && !tableNumber){ $("#tableNumber").classList.add("border-red-500"); ok=false; } else { $("#tableNumber").classList.remove("border-red-500"); }
+  return ok ? {name, mobile, orderType:orderType.value, tableNumber:orderType.value==="Dine-in"?tableNumber:""} : null;
 }
 
 /* Build the WhatsApp message exactly as required */
@@ -857,12 +920,14 @@ function buildWhatsAppMessage(cust){
   lines.push(`Name: ${cust.name}`);
   lines.push(`Mobile: ${cust.mobile}`);
   lines.push(`Order Type: ${cust.orderType}`);
+  if(cust.tableNumber) lines.push(`Table: ${cust.tableNumber}`);
   lines.push("");
   lines.push("---- Items ----");
   cart.forEach(c=>{
     const sub = c.qty * c.price;
     lines.push(`• ${c.name} × ${c.qty} @ ${fmt(c.price)} = ${fmt(sub)}`);
   });
+  if(cartTotal()>=499 && cust.orderType==="Dine-in") lines.push("Musafir treat unlocked: 1 complimentary masala chai (one per bill, while available).");
   lines.push("---------------");
   lines.push(`Subtotal: ${fmt(cartTotal())}`);
   lines.push(`Total: ${fmt(cartTotal())}`);
@@ -873,82 +938,67 @@ function buildWhatsAppMessage(cust){
 
 /* Try to save to Supabase if configured. Returns true on success or if not configured (skip). */
 async function saveOrderToSupabase(cust){
-  if(!supabaseClient){
-    // Not configured — return true so WhatsApp still proceeds (per spec: keep architecture ready, don't fake).
-    return { ok:true, skipped:true };
-  }
-  try {
-    // 1. customer
-    const { data:custData, error:custErr } = await supabaseClient.from("customers").upsert(
-      { mobile: cust.mobile, name: cust.name },
-      { onConflict:"mobile" }
-    ).select().single();
-    if(custErr) throw custErr;
-    const customerId = custData.id;
-    // 2. order
-    const { data:orderData, error:orderErr } = await supabaseClient.from("orders").insert({
-      customer_id: customerId,
-      customer_name: cust.name,
-      customer_mobile: cust.mobile,
-      order_type: cust.orderType,
-      subtotal: cartTotal(),
-      total: cartTotal(),
-      status: "new"
+  await supabaseReady;
+  if(!supabaseClient) return {ok:true, skipped:true};
+  try{
+    const {data:orderData,error:orderErr}=await supabaseClient.from("orders").insert({
+      customer_name:cust.name, customer_mobile:cust.mobile, order_type:cust.orderType,
+      table_number:cust.tableNumber || null, subtotal:cartTotal(), total:cartTotal(), status:"new"
     }).select().single();
     if(orderErr) throw orderErr;
-    // 3. order_items
-    const items = cart.map(c=>({
-      order_id: orderData.id,
-      menu_item_id: c.id,
-      item_name: c.name,
-      quantity: c.qty,
-      unit_price: c.price,
-      subtotal: c.qty*c.price
-    }));
-    const { error:itemsErr } = await supabaseClient.from("order_items").insert(items);
+    const items=cart.map(c=>({order_id:orderData.id,menu_item_id:c.id,item_name:c.name,quantity:c.qty,unit_price:c.price,subtotal:c.qty*c.price}));
+    const {error:itemsErr}=await supabaseClient.from("order_items").insert(items);
     if(itemsErr) throw itemsErr;
-    return { ok:true, orderId: orderData.id };
-  } catch(e){
-    return { ok:false, error: e.message };
-  }
+    return {ok:true,orderId:orderData.id};
+  }catch(e){return {ok:false,error:e.message};}
 }
 
 async function handleCheckoutSubmit(e){
   e.preventDefault();
-  const cust = validateCheckout();
-  if(!cust) return;
-  const btn = $("#placeOrder");
-  const status = $("#checkoutStatus");
-  btn.disabled = true;
-  btn.textContent = "Placing order...";
-  status.classList.remove("hidden");
-  status.className = "text-sm text-[var(--wood)]";
-  status.textContent = "Saving your order...";
-
-  const result = await saveOrderToSupabase(cust);
+  const cust=validateCheckout(); if(!cust) return;
+  const btn=$("#placeOrder"),status=$("#checkoutStatus");
+  btn.disabled=true; btn.textContent="Placing your order…";
+  status.classList.remove("hidden"); status.className="text-sm text-[var(--wood)]";
+  status.textContent="Confirming your order…";
+  const result=await saveOrderToSupabase(cust);
   if(!result.ok){
-    status.className = "text-sm text-[var(--terracotta)] font-medium";
-    status.textContent = "We couldn't save your order right now. Please try again or place it directly on WhatsApp.";
-    btn.disabled = false;
-    btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg> Retry / Send on WhatsApp`;
-    return;
+    status.className="text-sm text-[var(--terracotta)] font-medium";
+    status.textContent="The order could not be saved to the café system. Please retry or send it directly on WhatsApp.";
+    btn.disabled=false; btn.textContent="Retry / Send on WhatsApp"; return;
   }
+  const lines=[decodeURIComponent(buildWhatsAppMessage(cust))];
+  if(result.orderId) lines.push("Order ID: "+result.orderId);
+  window.open("https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(lines.join("\n\n")),"_blank","noopener");
+  if(result.orderId){
+    $("#trackOrderId").value=result.orderId;
+    $("#trackPhoneLast4").value=cust.mobile.slice(-4);
+    $("#trackStatus").textContent="Order saved. Checking the latest kitchen status…";
+    trackMusafirOrder();
+  }else{
+    $("#trackStatus").textContent="This order is being sent through WhatsApp. Live tracking becomes available once the café database is connected.";
+  }
+  cart=[]; persist(); updateCartUI(); renderMenu(); closeCheckout(); closeDrawer();
+  btn.disabled=false; btn.textContent="Place Order on WhatsApp";
+  if(result.orderId) document.querySelector("#track-order").scrollIntoView({behavior:"smooth"});
+}
 
-  // Build & open WhatsApp
-  const msg = buildWhatsAppMessage(cust);
-  const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${msg}`;
-  status.textContent = "Opening WhatsApp...";
-  window.open(url, "_blank");
-
-  // Clear cart after successful order
-  cart = [];
-  persist();
-  updateCartUI();
-  renderMenu();
-  closeCheckout();
-  closeDrawer();
-  btn.disabled = false;
-  btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg> Place Order on WhatsApp`;
+let musafirTrackTimer=null;
+async function trackMusafirOrder(){
+  await supabaseReady;
+  const id=$("#trackOrderId").value.trim(),last4=$("#trackPhoneLast4").value.trim(),out=$("#trackStatus");
+  if(!supabaseClient){out.textContent="Live tracking is not connected yet. The café database needs to be configured.";return;}
+  if(!id||!/^[0-9]{4}$/.test(last4)){out.textContent="Enter the order ID and valid last four phone digits.";return;}
+  const labels={new:"Order received",confirmed:"Confirmed by café",preparing:"Being prepared",ready:"Ready to serve",completed:"Served / completed",cancelled:"Cancelled"};
+  const refresh=async()=>{
+    const {data,error}=await supabaseClient.rpc("track_musafir_order",{p_order_id:id,p_mobile_last4:last4});
+    if(error){out.textContent="We couldn't verify this order. Check the ID and phone digits, or ask the café team.";return;}
+    const row=Array.isArray(data)?data[0]:data;
+    if(!row){out.textContent="No matching order found. Check your order ID and phone digits.";return;}
+    out.textContent=(labels[row.status]||row.status)+(row.table_number?" · Table "+row.table_number:" · Café order");
+  };
+  await refresh();
+  if(musafirTrackTimer) clearInterval(musafirTrackTimer);
+  musafirTrackTimer=setInterval(refresh,12000);
 }
 
 /* ---------- SCROLL REVEAL ---------- */
@@ -987,6 +1037,19 @@ document.addEventListener("DOMContentLoaded", ()=>{
   const waHello = encodeURIComponent("Namaste MUSAFIR CAFÉ! I'd like to know more.");
   $("#locationWhatsapp").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waHello}`;
   $("#footerWhatsapp").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waHello}`;
+  // Table QR context: place a unique URL such as /?table=T04 on each table stand.
+  const tableFromQr=new URLSearchParams(window.location.search).get("table");
+  if(tableFromQr){
+    $("#tableNumber").value=tableFromQr.toUpperCase();
+    $("#tableNumberWrap").classList.remove("hidden");
+    $("#tableQrBadge").textContent="Ordering from table "+tableFromQr.toUpperCase();
+    const dineIn=document.querySelector('input[name="orderType"][value="Dine-in"]');
+    if(dineIn) dineIn.checked=true;
+  }
+  document.querySelectorAll('input[name="orderType"]').forEach(r=>r.addEventListener("change",()=>{
+    $("#tableNumberWrap").classList.toggle("hidden",!(r.value==="Dine-in"&&r.checked));
+  }));
+  $("#trackOrderForm").addEventListener("submit",e=>{e.preventDefault();trackMusafirOrder();});
   // Render
   renderMenu();
   updateCartUI();
