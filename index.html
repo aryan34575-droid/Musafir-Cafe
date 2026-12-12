@@ -263,6 +263,20 @@
   </div>
 </section>
 
+<!-- ============ ORDER TRACKING ============ -->
+<section id="track-order" class="py-16 md:py-20 bg-[var(--cream)] grain">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="offer-card rounded-sm p-6 md:p-9 grid md:grid-cols-[1.1fr_.9fr] gap-8 items-center reveal">
+      <div><span class="text-[.65rem] tracking-[.25em] uppercase text-[var(--gold)]">Your order, your pace</span><h2 class="serif text-3xl md:text-4xl font-bold text-[var(--forest)] mt-2 mb-3">Follow your little food journey.</h2><p class="text-sm text-[var(--ink)]/75 leading-relaxed">For orders placed through the connected café ordering system, enter your order ID and the last four digits of your phone number to see the latest kitchen status.</p><div class="flex flex-wrap gap-2 mt-5"><span class="qr-pill rounded-full px-3 py-1 text-xs">Received</span><span class="qr-pill rounded-full px-3 py-1 text-xs">Preparing</span><span class="qr-pill rounded-full px-3 py-1 text-xs">Ready to serve</span></div></div>
+      <form id="trackOrderForm" class="bg-white/75 p-5 rounded-sm border border-[rgba(107,79,58,.18)] space-y-3">
+        <label class="block text-xs font-semibold uppercase tracking-wide text-[var(--forest)]" for="trackOrderId">Order ID</label><input id="trackOrderId" class="w-full border border-[rgba(107,79,58,.25)] bg-white px-3 py-2.5 rounded-sm" placeholder="Paste your order ID" required>
+        <label class="block text-xs font-semibold uppercase tracking-wide text-[var(--forest)]" for="trackPhoneLast4">Last 4 digits of mobile</label><input id="trackPhoneLast4" class="w-full border border-[rgba(107,79,58,.25)] bg-white px-3 py-2.5 rounded-sm" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234" required>
+        <button class="btn-primary w-full justify-center" type="submit">Track my order</button><p id="trackStatus" class="text-xs text-[var(--wood)]" aria-live="polite">Live tracking becomes available after the café database is connected.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- ============ EXPERIENCE ============ -->
 <section id="experience" class="py-20 md:py-28 bg-[var(--forest)] text-[var(--cream)] grain">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -995,6 +1009,19 @@ document.addEventListener("DOMContentLoaded", ()=>{
   const waHello = encodeURIComponent("Namaste MUSAFIR CAFÉ! I'd like to know more.");
   $("#locationWhatsapp").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waHello}`;
   $("#footerWhatsapp").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waHello}`;
+  // Table QR context: place a unique URL such as /?table=T04 on each table stand.
+  const tableFromQr=new URLSearchParams(window.location.search).get("table");
+  if(tableFromQr){
+    $("#tableNumber").value=tableFromQr.toUpperCase();
+    $("#tableNumberWrap").classList.remove("hidden");
+    $("#tableQrBadge").textContent="Ordering from table "+tableFromQr.toUpperCase();
+    const dineIn=document.querySelector('input[name="orderType"][value="Dine-in"]');
+    if(dineIn) dineIn.checked=true;
+  }
+  document.querySelectorAll('input[name="orderType"]').forEach(r=>r.addEventListener("change",()=>{
+    $("#tableNumberWrap").classList.toggle("hidden",!(r.value==="Dine-in"&&r.checked));
+  }));
+  $("#trackOrderForm").addEventListener("submit",e=>{e.preventDefault();trackMusafirOrder();});
   // Render
   renderMenu();
   updateCartUI();
