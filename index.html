@@ -1082,10 +1082,10 @@ async function handleCheckoutSubmit(e){
   if(whatsappWindow) whatsappWindow.opener=null;
   const result=await saveOrderToSupabase(cust);
   if(!result.ok){
-    if(whatsappWindow) whatsappWindow.close();
-    status.className="text-sm text-[var(--terracotta)] font-medium";
-    status.textContent="The order could not be saved to the café system. Please retry or send it directly on WhatsApp.";
-    btn.disabled=false; btn.textContent="Retry / Send on WhatsApp"; return;
+    // Database/tracking is optional: never block a customer's WhatsApp order because the café backend is unavailable.
+    console.warn("Musafir order database unavailable; continuing with WhatsApp checkout.",result.error||"Unknown database error");
+    status.className="text-sm text-[var(--wood)]";
+    status.textContent="Online tracking is temporarily unavailable. Your order will continue through WhatsApp.";
   }
   const lines=[decodeURIComponent(buildWhatsAppMessage(cust))];
   if(result.orderId) lines.push("Order ID: "+result.orderId);
