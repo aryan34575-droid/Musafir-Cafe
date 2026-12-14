@@ -6,9 +6,9 @@
 <meta name="description" content="MUSAFIR CAFÉ, Gomti Nagar Lucknow — a cozy, budget-friendly café for Awadhi-inspired bites, chai, coffee, date nights and slow conversations.">
 <meta name="keywords" content="café in Gomti Nagar, café in Lucknow, cozy café Lucknow, coffee shop Gomti Nagar, chai café Lucknow, study café Lucknow, work café Lucknow">
 <meta property="og:title" content="MUSAFIR CAFÉ Lucknow | Cozy Nawabi Café • Chai • Coffee • Stories">
-<meta property="og:description" content="A cozy, budget-friendly café in Gomti Nagar, Lucknow for Awadhi-inspired bites, chai, coffee and memorable moments.">
+<meta property="og:description" content="A premium-feeling, pocket-friendly café in Lucknow for chai, coffee, Awadhi-inspired bites and easygoing moments.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2d3a2e">
+<meta name="theme-color" content="#182633">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
@@ -150,6 +150,47 @@
   /* Mobile menu */
   .mobile-menu{ transition:transform .35s ease; }
   .mobile-menu.closed{ transform:translateX(100%); }
+
+  /* MUSAFIR PREMIUM-ON-A-BUDGET THEME */
+  :root{
+    --forest:#182633;
+    --olive:#304454;
+    --cream:#f5f0e7;
+    --wood:#66584b;
+    --terracotta:#a95f4b;
+    --beige:#e8dfd1;
+    --gold:#c29a5b;
+    --ink:#202a32;
+    --paper:#fbf8f2;
+  }
+  body{background-color:var(--paper);color:var(--ink)}
+  .paper-texture{background-image:radial-gradient(circle at 12% 10%,rgba(194,154,91,.07),transparent 32%),radial-gradient(circle at 90% 80%,rgba(24,38,51,.035),transparent 38%)}
+  .btn-primary,.add-btn{background:var(--forest);border-color:var(--forest);border-radius:8px}
+  .btn-primary:hover,.add-btn:hover{background:#263d50;border-color:#263d50;box-shadow:0 10px 24px rgba(24,38,51,.16)}
+  .btn-outline{border-radius:8px}
+  .btn-gold{background:var(--gold);border-color:var(--gold);color:#182633;border-radius:8px}
+  .btn-gold:hover{background:#d0aa6d}
+  .nav-link:hover{color:var(--gold)}
+  .hero-overlay{background:linear-gradient(90deg,rgba(12,23,33,.82),rgba(12,23,33,.48) 58%,rgba(12,23,33,.18)),linear-gradient(0deg,rgba(12,23,33,.4),transparent 55%)}
+  .menu-card{background:#fffdf9;border:1px solid rgba(24,38,51,.09);border-radius:12px;box-shadow:0 5px 18px rgba(24,38,51,.045)}
+  .menu-card:hover{box-shadow:0 18px 42px rgba(24,38,51,.12)}
+  .menu-card>div:first-of-type{height:210px}
+  .menu-card img{object-position:center}
+  .fav-badge{background:var(--gold);color:#182633;border-radius:30px}
+  .add-btn{border-radius:7px}
+  .pill{border-radius:999px;border-color:rgba(24,38,51,.2);padding:.58rem 1.2rem}
+  .pill.active{background:var(--forest);border-color:var(--forest)}
+  .offer-card{background:linear-gradient(145deg,#fffdf9,#f1e9dc);border:1px solid rgba(194,154,91,.32);border-radius:12px;box-shadow:0 8px 24px rgba(24,38,51,.04)}
+  .safar-banner{background:linear-gradient(112deg,#182633,#304454 68%,#66513d);color:#fbf8f2;border:1px solid rgba(194,154,91,.45);border-radius:12px}
+  .qr-pill{background:rgba(194,154,91,.18);border:1px solid rgba(194,154,91,.5);color:#fbf8f2}
+  .stamp{border-style:solid;border-radius:999px;transform:none}
+  .section-divider:before,.section-divider:after{background:var(--gold)}
+  #experience{background:linear-gradient(135deg,#182633,#263d50)!important}
+  #experience .bg-\\[var\\(--olive\\)\\]\\/40{background:rgba(255,255,255,.055)}
+  input,textarea,select{border-radius:8px!important}
+  #cartBtn{border-radius:8px}
+  .mobile-menu{box-shadow:-16px 0 40px rgba(24,38,51,.12)}
+  @media(max-width:640px){.menu-card>div:first-of-type{height:190px}.hero-overlay{background:linear-gradient(90deg,rgba(12,23,33,.78),rgba(12,23,33,.38)),linear-gradient(0deg,rgba(12,23,33,.45),transparent)}}
 </style>
 </head>
 <body class="paper-texture">
@@ -226,7 +267,7 @@
       </h1>
       <p class="serif text-xl md:text-2xl text-[var(--beige)] italic mb-7">A little place for big stories.</p>
       <p class="text-sm md:text-base leading-relaxed text-[var(--cream)]/90 max-w-xl mb-9">
-        A small, cozy corner of Lucknow where chai brews slow, coffee keeps you company, comfort food remembers home, and strangers become stories. Built for travellers, dreamers, students, creators — and the occasional busy Tuesday.
+        A thoughtfully designed café experience without the intimidating bill. Come for fresh chai, comforting plates and good coffee at prices that leave room for another visit.
       </p>
       <div class="flex flex-wrap gap-3">
         <a href="#menu" class="btn-primary bg-[var(--gold)] border-[var(--gold)] hover:bg-[#9c7431]">Explore the Menu
@@ -270,7 +311,7 @@
 <!-- ============ MUSAFIR OFFERS ============ -->
 <section id="offers" class="py-16 bg-[var(--paper)] grain">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-9"><span class="text-[.65rem] tracking-[.25em] uppercase text-[var(--gold)]">Little rewards for the road</span><h2 class="serif text-3xl md:text-4xl font-bold text-[var(--forest)] mt-2">Musafir Saver Offers</h2><p class="text-sm text-[var(--wood)] mt-2">Value-led combos first. One thoughtful treat when your table order grows.</p></div>
+    <div class="text-center mb-9"><span class="text-[.65rem] tracking-[.25em] uppercase text-[var(--gold)]">Good value, every day</span><h2 class="serif text-3xl md:text-4xl font-bold text-[var(--forest)] mt-2">Musafir Saver Offers</h2><p class="text-sm text-[var(--wood)] mt-2">Thoughtful combos and small treats, designed to keep café visits affordable.</p></div>
     <div class="grid md:grid-cols-3 gap-4">
       <article class="offer-card p-5 rounded-sm"><p class="text-xs uppercase tracking-widest text-[var(--gold)]">For two</p><h3 class="serif text-2xl font-semibold text-[var(--forest)] mt-1">Chai & Bun Maska</h3><p class="text-sm text-[var(--wood)] mt-2">Two chai and buttery bun maska.</p><p class="serif text-2xl font-bold text-[var(--forest)] mt-4">₹119</p></article>
       <article class="offer-card p-5 rounded-sm"><p class="text-xs uppercase tracking-widest text-[var(--gold)]">Study break</p><h3 class="serif text-2xl font-semibold text-[var(--forest)] mt-1">Coffee + Fries</h3><p class="text-sm text-[var(--wood)] mt-2">Cold coffee with masala fries.</p><p class="serif text-2xl font-bold text-[var(--forest)] mt-4">₹199</p></article>
@@ -361,13 +402,13 @@
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center max-w-2xl mx-auto mb-10 reveal">
       <span class="text-[.7rem] tracking-[.3em] uppercase text-[var(--gold)]">The Menu</span>
-      <h2 class="serif text-4xl md:text-5xl font-bold text-[var(--forest)] mt-3 mb-3">Chai • Coffee • Comfort</h2>
-      <p class="text-sm text-[var(--ink)]/70">Came for coffee. Stayed for the vibes. Your table is waiting.</p>
+      <h2 class="serif text-4xl md:text-5xl font-bold text-[var(--forest)] mt-3 mb-3">A little indulgence. Sensible prices.</h2>
+      <p class="text-sm text-[var(--ink)]/70">Everyday favourites, honest portions and wallet-friendly prices. Pick a treat, build your own combo and stay awhile.</p>
       <div class="section-divider"></div>
     </div>
 
     <div class="safar-banner rounded-sm p-5 md:p-6 mb-8 reveal flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div><p class="text-[.65rem] uppercase tracking-[.25em] text-[#d7b46e] mb-1">The Musafir way</p><h3 class="serif text-2xl md:text-3xl">Good food. Gentle prices. Longer conversations.</h3><p class="text-sm text-[#f5efe1]/75 mt-1">Chai starts at ₹39 · shareable combos from ₹119</p></div>
+      <div><p class="text-[.65rem] uppercase tracking-[.25em] text-[#d7b46e] mb-1">The Musafir way</p><h3 class="serif text-2xl md:text-3xl">A premium pause. A pocket-friendly bill.</h3><p class="text-sm text-[#f5efe1]/75 mt-1">Chai from ₹39 · value combos from ₹119 · no premium price attitude</p></div>
       <span id="tableQrBadge" class="qr-pill rounded-full px-4 py-2 text-xs font-semibold self-start md:self-center">Scan • Browse • Order</span>
     </div>
     <!-- Microcopy banners -->
