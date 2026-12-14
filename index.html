@@ -8,7 +8,7 @@
 <meta property="og:title" content="MUSAFIR CAFÉ Lucknow | Cozy Nawabi Café • Chai • Coffee • Stories">
 <meta property="og:description" content="A premium-feeling, pocket-friendly café in Lucknow for chai, coffee, Awadhi-inspired bites and easygoing moments.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#182633">
+<meta name="theme-color" content="#11171c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
@@ -191,7 +191,79 @@
   #cartBtn{border-radius:8px}
   .mobile-menu{box-shadow:-16px 0 40px rgba(24,38,51,.12)}
   @media(max-width:640px){.menu-card>div:first-of-type{height:190px}.hero-overlay{background:linear-gradient(90deg,rgba(12,23,33,.78),rgba(12,23,33,.38)),linear-gradient(0deg,rgba(12,23,33,.45),transparent)}}
-</style>
+
+  /* MUSAFIR — AFTER HOURS / EDITORIAL DARK THEME */
+  :root{
+    --forest:#d6b17a;
+    --olive:#34404a;
+    --cream:#f0e8dc;
+    --wood:#b9a58d;
+    --terracotta:#c47b5d;
+    --beige:#cfc2b1;
+    --gold:#d2a66b;
+    --ink:#eee6da;
+    --paper:#11171c;
+    --night:#0b1014;
+    --panel:#182128;
+    --line:rgba(210,166,107,.20);
+  }
+  html{background:var(--night);color-scheme:dark}
+  body{background:var(--night);color:var(--ink)}
+  .paper-texture{
+    background-color:var(--night);
+    background-image:radial-gradient(ellipse at 12% 0%,rgba(147,103,62,.13),transparent 35%),radial-gradient(ellipse at 90% 55%,rgba(58,83,96,.12),transparent 38%);
+  }
+  header{background:rgba(13,19,24,.92)!important;border-color:var(--line)!important;box-shadow:0 8px 30px rgba(0,0,0,.22)}
+  header .serif{color:var(--cream)!important}
+  header .text-\[var\(--wood\)\]{color:#a99a87!important}
+  .nav-link{color:#d8d0c5}
+  .nav-link:hover{color:var(--gold)}
+  #cartBtn{color:var(--cream);border-color:var(--line);background:rgba(255,255,255,.025)}
+  #cartBtn:hover{background:var(--gold);color:#17130f}
+  .mobile-menu{background:#121a20!important;border-color:var(--line)!important}
+  section.bg-\[var\(--paper\)\],section.bg-white{background-color:#11181e!important}
+  section.bg-\[var\(--cream\)\]{background-color:#171f25!important}
+  section.bg-\[var\(--forest\)\]{background-color:#202a31!important}
+  .menu-card{background:linear-gradient(155deg,#1b252c,#151d23)!important;border:1px solid rgba(210,166,107,.16)!important;border-radius:5px!important;box-shadow:0 12px 32px rgba(0,0,0,.22)!important}
+  .menu-card:hover{border-color:rgba(210,166,107,.42)!important;box-shadow:0 20px 42px rgba(0,0,0,.36)!important}
+  .menu-card .p-5{background:transparent}
+  .menu-card h3{color:#f0e6d8!important}
+  .menu-card p{color:#bcb3a8!important}
+  .offer-card{background:linear-gradient(145deg,#202a31,#171f25)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+  .safar-banner{background:linear-gradient(112deg,#1d2931,#26343d 65%,#45372c)!important;border-color:rgba(210,166,107,.35)!important}
+  .qr-pill{color:#f0e8dc!important;background:rgba(210,166,107,.12)!important}
+  .btn-primary,.add-btn{background:#d0a66d!important;color:#17130f!important;border-color:#d0a66d!important;border-radius:3px!important;font-weight:650}
+  .btn-primary:hover,.add-btn:hover{background:#e0bd89!important;border-color:#e0bd89!important;color:#17130f!important}
+  .btn-outline{color:#eee5d8!important;border-color:rgba(238,229,216,.55)!important;border-radius:3px!important}
+  .btn-outline:hover{background:#eee5d8!important;color:#12191e!important}
+  .btn-gold{background:#d0a66d!important;color:#17130f!important;border-color:#d0a66d!important;border-radius:3px!important}
+  .pill{color:#d8d0c5!important;border-color:rgba(210,166,107,.28)!important;background:#151e24!important;border-radius:3px!important}
+  .pill:hover,.pill.active{background:#d0a66d!important;color:#17130f!important;border-color:#d0a66d!important}
+  .stamp{color:#d8b783!important;border-color:#b58b58!important}
+  .section-divider{color:#c69a62}
+  .section-divider:before,.section-divider:after{background:#9d784e!important}
+  #experience{background:linear-gradient(135deg,#18232b,#263640)!important}
+  .drawer-backdrop{background:rgba(0,0,0,.72)!important}
+  #cartDrawer,#checkoutModal{background:#151e24!important;color:#eee6da!important;border-color:var(--line)!important}
+  #cartDrawer .border-b,#checkoutModal .border-b{border-color:var(--line)!important}
+  .qty-btn{background:#202b33!important;color:#eee6da!important;border-color:var(--line)!important}
+  .qty-btn:hover{background:#d0a66d!important;color:#17130f!important}
+  input,textarea,select{background:#10171c!important;color:#f0e8dc!important;border:1px solid rgba(210,166,107,.28)!important;border-radius:3px!important}
+  input::placeholder,textarea::placeholder{color:#8d8982!important}
+  input:focus,textarea:focus,select:focus,button:focus-visible{outline-color:#d0a66d!important}
+  .lazy-img{background:linear-gradient(135deg,#29343a,#1a242b)!important}
+  .text-\[var\(--ink\)\]\/70,.text-\[var\(--ink\)\]\/75{color:#bdb4a8!important}
+  .text-\[var\(--wood\)\]{color:#b7a58f!important}
+  .text-\[var\(--forest\)\]{color:#e1c18f!important}
+  .text-\[var\(--cream\)\]{color:#f0e8dc!important}
+  footer{background:#090e12!important;color:#d8d0c5!important}
+  footer a:hover{color:#d0a66d!important}
+  ::selection{background:#d0a66d;color:#15110d}
+  @media(max-width:640px){
+    .menu-card{border-radius:4px!important}
+    .hero-overlay{background:linear-gradient(90deg,rgba(8,13,17,.88),rgba(8,13,17,.55)),linear-gradient(0deg,rgba(8,13,17,.58),transparent)}
+  }
+\n</style>
 </head>
 <body class="paper-texture">
 
