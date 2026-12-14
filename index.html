@@ -282,8 +282,43 @@
   @media(min-width:641px){#mobileQuickBar{display:none!important}}
   .hero-kicker{display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(210,166,107,.4);background:rgba(10,15,19,.42);padding:.55rem .85rem;border-radius:999px;backdrop-filter:blur(8px)}
   .hero-title-glow{text-shadow:0 3px 28px rgba(0,0,0,.28)}
+  /* Subtle 3D depth: premium tactile feel without a heavy WebGL payload. */
+  #menuGrid,#favouritesGrid{perspective:1100px;perspective-origin:50% 45%}
+  .menu-card{
+    transform-style:preserve-3d;
+    backface-visibility:hidden;
+    will-change:transform;
+    transition:transform .42s cubic-bezier(.2,.75,.25,1),box-shadow .42s ease,border-color .42s ease!important;
+  }
+  .menu-card>div:first-of-type{transform:translateZ(12px);overflow:hidden}
+  .menu-card .p-5{transform:translateZ(7px)}
+  .menu-card img{transition:transform .7s cubic-bezier(.2,.75,.25,1),filter .5s ease}
+  .menu-card:hover img{transform:scale(1.075);filter:saturate(1.08)}
+  .menu-card:hover{transform:translateY(-8px) rotateX(2deg) rotateY(-1.2deg);box-shadow:0 26px 54px rgba(0,0,0,.42)!important}
+  .menu-card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:linear-gradient(125deg,rgba(255,255,255,.10),transparent 32%,transparent 70%,rgba(210,166,107,.06));
+    transition:opacity .4s ease;
+  }
+  .menu-card:hover::after{opacity:1}
+  .hero-overlay{background-size:120% 120%;animation:heroAtmosphere 22s ease-in-out infinite alternate}
+  @keyframes heroAtmosphere{from{background-position:0% 40%}to{background-position:100% 60%}}
+  .btn-primary,.btn-outline,.btn-gold,.add-btn{transition:transform .22s ease,box-shadow .22s ease,background .22s ease!important}
+  .btn-primary:hover,.btn-outline:hover,.btn-gold:hover,.add-btn:hover{transform:translateY(-2px)}
+  .offer-card{transition:transform .35s ease,box-shadow .35s ease}
+  .offer-card:hover{transform:translateY(-5px) rotateX(1deg);box-shadow:0 18px 38px rgba(0,0,0,.24)}
   .menu-card:focus-within{outline:2px solid #d0a66d;outline-offset:3px}
-  @media(prefers-reduced-motion:reduce){.menu-card,.menu-card img{transition:none!important}}
+  @media(max-width:640px){
+    #menuGrid,#favouritesGrid{perspective:none}
+    .menu-card:hover,.offer-card:hover{transform:translateY(-3px)}
+    .menu-card>div:first-of-type,.menu-card .p-5{transform:none}
+    .hero-overlay{animation:none}
+  }
+  @media(hover:none){.menu-card:hover{transform:none}.menu-card:hover img{transform:none}}
+  @media(prefers-reduced-motion:reduce){
+    .menu-card,.menu-card img,.offer-card,.btn-primary,.btn-outline,.btn-gold,.add-btn,.hero-overlay{transition:none!important;animation:none!important}
+    .menu-card:hover,.offer-card:hover{transform:none}
+  }
 \n</style>
 </head>
 <body class="paper-texture">
@@ -681,7 +716,7 @@
     </div>
     <div class="border-t border-[var(--beige)]/15 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-[var(--beige)]/60">
       <p>© <span id="year"></span> MUSAFIR CAFÉ. Made warmly in Lucknow.</p>
-      <p>Verified location: Gomti Nagar, Lucknow, Uttar Pradesh, India.</p>
+      <p>Find us in Gomti Nagar, Lucknow.</p>
     </div>
   </div>
 </footer>
@@ -852,14 +887,33 @@ function safeImage(item){
 }
 
 /* ---------- STATE ---------- */
-let cart = JSON.parse(localStorage.getItem("musafir_cart") || "[]");
+// Restore only item IDs and quantities. Always take prices/names from the trusted menu,
+ // never from editable browser storage (which visitors can change in DevTools).
+function loadSavedCart(){
+  try{
+    const raw=JSON.parse(localStorage.getItem("musafir_cart")||"[]");
+    if(!Array.isArray(raw)) return [];
+    return raw.map(row=>{
+      const item=MENU.find(m=>m.id===row.id);
+      const qty=Math.min(99,Math.max(1,Math.floor(Number(row.qty)||0)));
+      return item&&qty>0?{id:item.id,name:item.name,price:item.price,qty,category:item.category}:null;
+    }).filter(Boolean);
+  }catch(error){
+    console.warn("Saved cart could not be read; starting with an empty cart.");
+    return [];
+  }
+}
+let cart = loadSavedCart();
 let activeFilter = "all";
 
 /* ---------- HELPERS ---------- */
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => document.querySelectorAll(sel);
 const fmt = (n) => "₹" + n;
-function persist(){ localStorage.setItem("musafir_cart", JSON.stringify(cart)); }
+function persist(){
+  try{localStorage.setItem("musafir_cart",JSON.stringify(cart.map(({id,qty})=>({id,qty}))));}
+  catch(error){console.warn("Cart could not be saved on this device.");}
+}
 function findItem(id){ return MENU.find(m => m.id === id); }
 function cartCount(){ return cart.reduce((s,i)=>s+i.qty,0); }
 function cartTotal(){ return cart.reduce((s,i)=> s + (i.qty*i.price),0); }
