@@ -245,6 +245,10 @@
   #experience{background:linear-gradient(135deg,#18232b,#263640)!important}
   .drawer-backdrop{background:rgba(0,0,0,.72)!important}
   #cartDrawer,#checkoutModal{background:#151e24!important;color:#eee6da!important;border-color:var(--line)!important}
+  #trackOrderForm{background:#151e24!important;border-color:var(--line)!important}
+  #trackOrderForm label{color:#e1c18f!important}
+  #trackOrderForm input{background:#10171c!important;color:#f0e8dc!important}
+  #trackStatus{color:#bdb4a8!important}
   #cartDrawer .border-b,#checkoutModal .border-b{border-color:var(--line)!important}
   .qty-btn{background:#202b33!important;color:#eee6da!important;border-color:var(--line)!important}
   .qty-btn:hover{background:#d0a66d!important;color:#17130f!important}
@@ -284,8 +288,6 @@
         <a href="#home" class="nav-link">Home</a>
         <a href="#story" class="nav-link">Story</a>
         <a href="#menu" class="nav-link">Menu</a>
-    <a href="#offers" class="nav-link">Offers</a>
-    <a href="#track-order" class="nav-link">Track Order</a>
         <a href="#offers" class="nav-link">Offers</a>
         <a href="#track-order" class="nav-link">Track Order</a>
         <a href="#experience" class="nav-link">Experience</a>
@@ -310,6 +312,8 @@
     <a href="#home" class="nav-link">Home</a>
     <a href="#story" class="nav-link">Story</a>
     <a href="#menu" class="nav-link">Menu</a>
+    <a href="#offers" class="nav-link">Offers</a>
+    <a href="#track-order" class="nav-link">Track Order</a>
     <a href="#experience" class="nav-link">Experience</a>
     <a href="#work" class="nav-link">Work &amp; Study</a>
     <a href="#events" class="nav-link">Events</a>
@@ -1073,15 +1077,21 @@ async function handleCheckoutSubmit(e){
   btn.disabled=true; btn.textContent="Placing your order…";
   status.classList.remove("hidden"); status.className="text-sm text-[var(--wood)]";
   status.textContent="Confirming your order…";
+  // Open the WhatsApp tab inside the user's click gesture so browser popup blockers do not swallow checkout.
+  const whatsappWindow=window.open("about:blank","_blank");
+  if(whatsappWindow) whatsappWindow.opener=null;
   const result=await saveOrderToSupabase(cust);
   if(!result.ok){
+    if(whatsappWindow) whatsappWindow.close();
     status.className="text-sm text-[var(--terracotta)] font-medium";
     status.textContent="The order could not be saved to the café system. Please retry or send it directly on WhatsApp.";
     btn.disabled=false; btn.textContent="Retry / Send on WhatsApp"; return;
   }
   const lines=[decodeURIComponent(buildWhatsAppMessage(cust))];
   if(result.orderId) lines.push("Order ID: "+result.orderId);
-  window.open("https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(lines.join("\n\n")),"_blank","noopener");
+  const whatsappUrl="https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(lines.join("\n\n"));
+  if(whatsappWindow) whatsappWindow.location.href=whatsappUrl;
+  else window.location.href=whatsappUrl;
   if(result.orderId){
     $("#trackOrderId").value=result.orderId;
     $("#trackPhoneLast4").value=cust.mobile.slice(-4);
