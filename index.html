@@ -8,7 +8,12 @@
 <meta property="og:title" content="MUSAFIR CAFÉ Lucknow | Cozy Nawabi Café • Chai • Coffee • Stories">
 <meta property="og:description" content="A premium-feeling, pocket-friendly café in Lucknow for chai, coffee, Awadhi-inspired bites and easygoing moments.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MUSAFIR CAFÉ Lucknow | Chai, Coffee & Comfort">
+<meta name="twitter:description" content="Come for the chai. Stay for the stories. Explore the menu, saver combos and café experience at MUSAFIR CAFÉ.">
 <meta name="theme-color" content="#11171c">
+<meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;600&display=swap" rel="stylesheet">
@@ -266,7 +271,19 @@
   @media(max-width:640px){
     .menu-card{border-radius:4px!important}
     .hero-overlay{background:linear-gradient(90deg,rgba(8,13,17,.88),rgba(8,13,17,.55)),linear-gradient(0deg,rgba(8,13,17,.58),transparent)}
+    body{padding-bottom:76px}
+    #mobileQuickBar{display:grid}
+    #mobileQuickBar a{min-height:46px;display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    #mobileQuickBar a:first-child{background:#d0a66d;color:#17130f}
+    #mobileQuickBar a:last-child{background:#18232b;color:#f0e8dc;border:1px solid rgba(210,166,107,.45)}
   }
+  #mobileQuickBar{display:none;position:fixed;z-index:60;left:12px;right:12px;bottom:12px;grid-template-columns:1fr 1fr;gap:8px;padding:7px;background:rgba(11,16,20,.96);border:1px solid rgba(210,166,107,.3);border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.45);backdrop-filter:blur(12px)}
+  #mobileQuickBar a{border-radius:4px}
+  @media(min-width:641px){#mobileQuickBar{display:none!important}}
+  .hero-kicker{display:inline-flex;align-items:center;gap:.55rem;border:1px solid rgba(210,166,107,.4);background:rgba(10,15,19,.42);padding:.55rem .85rem;border-radius:999px;backdrop-filter:blur(8px)}
+  .hero-title-glow{text-shadow:0 3px 28px rgba(0,0,0,.28)}
+  .menu-card:focus-within{outline:2px solid #d0a66d;outline-offset:3px}
+  @media(prefers-reduced-motion:reduce){.menu-card,.menu-card img{transition:none!important}}
 \n</style>
 </head>
 <body class="paper-texture">
@@ -334,10 +351,10 @@
   </div>
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 text-[var(--cream)]">
     <div class="max-w-2xl">
-      <span class="inline-flex items-center gap-2 text-[.7rem] tracking-[.25em] uppercase text-[var(--gold)] mb-5">
-        <span class="block w-8 h-px bg-[var(--gold)]"></span> Gomti Nagar, Lucknow
+      <span class="hero-kicker text-[.68rem] tracking-[.2em] uppercase text-[var(--gold)] mb-5">
+        <span class="block w-2 h-2 rounded-full bg-[var(--gold)]"></span> A little escape in Gomti Nagar
       </span>
-      <h1 class="serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.05] mb-4">
+      <h1 class="serif hero-title-glow text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold leading-[1.05] mb-4">
         Come for the chai.<br>
         <span class="italic text-[var(--gold)]">Stay for the stories.</span>
       </h1>
@@ -349,8 +366,7 @@
         <a href="#menu" class="btn-primary bg-[var(--gold)] border-[var(--gold)] hover:bg-[#9c7431]">Explore the Menu
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a href="#location" class="btn-outline text-[var(--cream)] border-[var(--cream)] hover:bg-[var(--cream)] hover:text-[var(--forest)]">Visit MUSAFIR CAFÉ</a>
-        <a href="#menu" class="btn-outline text-[var(--cream)] border-[var(--cream)]/60 hover:bg-[var(--cream)]/10">Order Now</a>
+        <a href="#location" class="btn-outline text-[var(--cream)] border-[var(--cream)] hover:bg-[var(--cream)] hover:text-[var(--forest)]">Find the Café</a>
       </div>
     </div>
   </div>
@@ -359,6 +375,12 @@
     <svg width="14" height="20" viewBox="0 0 14 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1v16M1 11l6 6 6-6"/></svg>
   </div>
 </section>
+
+<!-- Mobile conversion bar: always-visible menu and WhatsApp actions -->
+<div id="mobileQuickBar" aria-label="Quick actions">
+  <a href="#menu">Explore Menu</a>
+  <a id="mobileQuickWhatsApp" href="#" target="_blank" rel="noopener">WhatsApp Us</a>
+</div>
 
 <!-- ============ STORY ============ -->
 <section id="story" class="py-20 md:py-28 grain bg-[var(--paper)]">
@@ -1160,6 +1182,8 @@ document.addEventListener("DOMContentLoaded", ()=>{
   const waHello = encodeURIComponent("Namaste MUSAFIR CAFÉ! I'd like to know more.");
   $("#locationWhatsapp").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waHello}`;
   $("#footerWhatsapp").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${waHello}`;
+  const quickOrderMessage=encodeURIComponent("Namaste MUSAFIR CAFÉ! Please share the menu and help me place an order.");
+  $("#mobileQuickWhatsApp").href = `https://wa.me/${CONFIG.whatsappNumber}?text=${quickOrderMessage}`;
   // Table QR context: place a unique URL such as /?table=T04 on each table stand.
   const tableFromQr=new URLSearchParams(window.location.search).get("table");
   if(tableFromQr){
